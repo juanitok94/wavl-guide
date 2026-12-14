@@ -46,11 +46,16 @@ No test suite exists. Manual review at localhost:3000 is the test process.
    it's wrong. It should feel like West Asheville.
 
 ## Color System — Do Not Change
-- Parchment background: #f5edd8
-- Espresso dark: #3b1f0a
-- Gold accent: #c8973a
-- Rust primary: #6b3f1e
-- Body text: #1a1208
+Matches the Naples guide (naples-pass) palette, per John, Dec 14, 2026.
+- Cream background: #f5f0e8
+- Deep navy: #0d1f3c (headers, primary buttons, body text)
+- Navy mid: #1a3560 (secondary text, borders)
+- Brushed gold accent: #c9a060 (rules, button shadows, text on navy)
+- Deep gold: #7d5f24 (small gold text on cream, for contrast)
+- Gold light: #e8c98a
+- Closed / error: #b5451b
+- Light panel: #e8e2d4
+Per-shop selloColor, layer and badge colors in src/data stay as they are.
 
 ## Typography — Do Not Change
 - Playfair Display — headings (font-serif)

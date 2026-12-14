@@ -13,35 +13,35 @@ const hyggieFive = shops.filter(s => s.hygge === true)
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#f5edd8] text-[#1a1208]">
+    <main className="min-h-screen bg-[#f5f0e8] text-[#0d1f3c]">
 
       {/* HEADER */}
-      <div className="bg-[#3b1f0a] px-6 py-10 text-center border-b-4 border-[#c8973a]">
-        <p className="text-[#c8973a] text-xs tracking-[0.3em] uppercase mb-2 font-mono">
+      <div className="bg-[#0d1f3c] px-6 py-10 text-center border-b-4 border-[#c9a060]">
+        <p className="text-[#c9a060] text-xs tracking-[0.3em] uppercase mb-2 font-mono">
            West Asheville, NC
         </p>
-        <h1 className="font-serif text-5xl font-black text-[#f5edd8] leading-none">
+        <h1 className="font-serif text-5xl font-black text-[#f5f0e8] leading-none">
           Haywood Road
         </h1>
-        <h2 className="font-serif text-4xl italic text-[#c8973a] leading-none mt-1">
+        <h2 className="font-serif text-4xl italic text-[#c9a060] leading-none mt-1">
           Ledger
         </h2>
-        <p className="text-[#e8d9b8] text-sm italic mt-3 opacity-70">
+        <p className="text-[#c9a060] text-sm italic mt-3 opacity-70">
           Along Haywood Road
         </p>
-        <div className="flex items-center justify-center gap-3 mt-4 text-[#c8973a] opacity-50 text-sm">
+        <div className="flex items-center justify-center gap-3 mt-4 text-[#c9a060] opacity-50 text-sm">
           <span>☕</span><span>✦</span><span>☕</span>
         </div>
       </div>
 
       {/* INTRO */}
       <div className="max-w-2xl mx-auto px-6 py-10">
-        <p className="font-serif text-lg leading-relaxed text-[#1a1208]">
+        <p className="font-serif text-lg leading-relaxed text-[#0d1f3c]">
           Haywood Road has carried people west for over a century,
           first as the old turnpike toward Haywood County. Today it
           holds ten coffee shops that each feel like their own place.
         </p>
-        <p className="font-serif text-lg leading-relaxed text-[#1a1208] mt-4">
+        <p className="font-serif text-lg leading-relaxed text-[#0d1f3c] mt-4">
           This passport is a way to walk it. Start on the east
           end and keep going. After I-240 it gets quieter. That's
           where the road opens up.
@@ -50,10 +50,10 @@ export default function Home() {
         {/* CTA */}
         <Link
           href="/passport"
-          className="block w-full mt-8 py-4 bg-[#6b3f1e] text-[#f5edd8] text-center
+          className="block w-full mt-8 py-4 bg-[#0d1f3c] text-[#f5f0e8] text-center
                      font-mono text-sm tracking-widest uppercase rounded-sm
-                     shadow-[3px_3px_0_#3b1f0a] hover:translate-x-[-1px]
-                     hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#3b1f0a]
+                     shadow-[3px_3px_0_#c9a060] hover:translate-x-[-1px]
+                     hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#c9a060]
                      transition-all"
         >
           Start Your Passport
@@ -61,9 +61,9 @@ export default function Home() {
 
         <Link
           href="/map"
-          className="block w-full mt-3 py-4 border border-[#6b3f1e] text-[#6b3f1e]
+          className="block w-full mt-3 py-4 border border-[#0d1f3c] text-[#0d1f3c]
                      text-center font-mono text-sm tracking-widest uppercase rounded-sm
-                     hover:bg-[#6b3f1e] hover:text-[#f5edd8] transition-all"
+                     hover:bg-[#0d1f3c] hover:text-[#f5f0e8] transition-all"
         >
           Explore the Map
         </Link>
@@ -72,12 +72,12 @@ export default function Home() {
       {/* THE ROUTE */}
       <div className="max-w-2xl mx-auto px-6 pb-6">
         <div className="flex items-center gap-3 mb-6">
-          <h3 className="font-serif text-2xl font-bold text-[#3b1f0a]">The Route</h3>
-          <div className="flex-1 border-t border-dashed border-[#6b3f1e] opacity-30" />
+          <h3 className="font-serif text-2xl font-bold text-[#0d1f3c]">The Route</h3>
+          <div className="flex-1 border-t border-dashed border-[#1a3560] opacity-30" />
         </div>
 
         {/* East Haywood stops */}
-        <p className="font-mono text-[11px] tracking-widest text-[#6b3f1e] opacity-80 uppercase mb-4 border-l-2 border-[#c8973a]/40 pl-3">
+        <p className="font-mono text-[11px] tracking-widest text-[#1a3560] opacity-80 uppercase mb-4 border-l-2 border-[#c9a060]/40 pl-3">
           East Haywood
         </p>
 
@@ -86,10 +86,10 @@ export default function Home() {
             <Link
               key={shop.id}
               href={`/stop/${shop.id}`}
-              className="flex items-center gap-3 p-4 bg-white/70 border border-[#6b3f1e]/20
+              className="flex items-center gap-3 p-4 bg-white/70 border border-[#1a3560]/20
                          rounded-sm hover:bg-white/80 hover:-translate-y-0.5
-                         shadow-[0_2px_8px_rgba(59,31,10,0.08)]
-                         hover:shadow-[0_4px_16px_rgba(59,31,10,0.14)]
+                         shadow-[0_2px_8px_rgba(13,31,60,0.08)]
+                         hover:shadow-[0_4px_16px_rgba(13,31,60,0.14)]
                          transition-all duration-200 group"
             >
               <span
@@ -100,14 +100,14 @@ export default function Home() {
                 {shop.passportStop}
               </span>
               <div className="flex-1 min-w-0">
-                <p className="font-serif font-bold text-[#3b1f0a] text-base truncate">
+                <p className="font-serif font-bold text-[#0d1f3c] text-base truncate">
                   {shop.name}
                 </p>
-                <p className="font-mono text-[11px] text-[#6b3f1e] opacity-80">
+                <p className="font-mono text-[11px] text-[#1a3560] opacity-80">
                   {shop.address}
                 </p>
               </div>
-              <span className="text-[#6b3f1e] text-lg opacity-40 group-hover:opacity-70 transition-all">
+              <span className="text-[#1a3560] text-lg opacity-40 group-hover:opacity-70 transition-all">
                 ›
               </span>
             </Link>
@@ -115,7 +115,7 @@ export default function Home() {
         </div>
 
         {/* West Haywood stops */}
-        <p className="font-mono text-[11px] tracking-widest text-[#6b3f1e] opacity-80 uppercase mb-4 border-l-2 border-[#c8973a]/40 pl-3">
+        <p className="font-mono text-[11px] tracking-widest text-[#1a3560] opacity-80 uppercase mb-4 border-l-2 border-[#c9a060]/40 pl-3">
           West Haywood
         </p>
 
@@ -124,10 +124,10 @@ export default function Home() {
             <Link
               key={shop.id}
               href={`/stop/${shop.id}`}
-              className="flex items-center gap-3 p-4 bg-white/70 border border-[#6b3f1e]/20
+              className="flex items-center gap-3 p-4 bg-white/70 border border-[#1a3560]/20
                          rounded-sm hover:bg-white/80 hover:-translate-y-0.5
-                         shadow-[0_2px_8px_rgba(59,31,10,0.08)]
-                         hover:shadow-[0_4px_16px_rgba(59,31,10,0.14)]
+                         shadow-[0_2px_8px_rgba(13,31,60,0.08)]
+                         hover:shadow-[0_4px_16px_rgba(13,31,60,0.14)]
                          transition-all duration-200 group"
             >
               <span
@@ -138,14 +138,14 @@ export default function Home() {
                 {shop.passportStop}
               </span>
               <div className="flex-1 min-w-0">
-                <p className="font-serif font-bold text-[#3b1f0a] text-base truncate">
+                <p className="font-serif font-bold text-[#0d1f3c] text-base truncate">
                   {shop.name}
                 </p>
-                <p className="font-mono text-[11px] text-[#6b3f1e] opacity-80">
+                <p className="font-mono text-[11px] text-[#1a3560] opacity-80">
                   {shop.address}
                 </p>
               </div>
-              <span className="text-[#6b3f1e] text-lg opacity-40 group-hover:opacity-70 transition-all">
+              <span className="text-[#1a3560] text-lg opacity-40 group-hover:opacity-70 transition-all">
                 ›
               </span>
             </Link>
@@ -155,15 +155,15 @@ export default function Home() {
 
       {/* HYGGE FIVE */}
       <div className="max-w-2xl mx-auto px-6 pb-10">
-        <div className="mt-6 p-6 bg-white/60 backdrop-blur-sm border border-[#6b3f1e]/30 rounded-sm
-                        shadow-[0_2px_12px_rgba(59,31,10,0.10)]">
-          <p className="font-mono text-[10px] tracking-widest text-[#5a7a4a] uppercase mb-1">
+        <div className="mt-6 p-6 bg-white/60 backdrop-blur-sm border border-[#1a3560]/30 rounded-sm
+                        shadow-[0_2px_12px_rgba(13,31,60,0.10)]">
+          <p className="font-mono text-[10px] tracking-widest text-[#0d4a6b] uppercase mb-1">
             🕯 Hidden Collection
           </p>
-          <p className="font-serif text-lg font-bold text-[#3b1f0a]">
+          <p className="font-serif text-lg font-bold text-[#0d1f3c]">
             The Hygge Five
           </p>
-          <p className="font-serif italic text-sm text-[#6b3f1e] mt-1 leading-relaxed">
+          <p className="font-serif italic text-sm text-[#1a3560] mt-1 leading-relaxed">
             Five rooms where time slows. One began in Prague
             in 1993. Find all five.
           </p>
@@ -182,13 +182,13 @@ export default function Home() {
       </div>
 
       {/* FOOTER */}
-      <div className="bg-[#3b1f0a] px-6 py-8 text-center border-t-2 border-[#c8973a]">
-        <p className="font-serif italic text-[#e8d9b8] text-sm opacity-70 leading-relaxed">
+      <div className="bg-[#0d1f3c] px-6 py-8 text-center border-t-2 border-[#c9a060]">
+        <p className="font-serif italic text-[#c9a060] text-sm opacity-70 leading-relaxed">
           Made with love by a seven-year West Asheville resident.
           <br />
           These aren't just coffee shops — they're the living room of the neighborhood.
         </p>
-        <p className="font-mono text-[10px] text-[#c8973a] opacity-50 tracking-widest mt-4">
+        <p className="font-mono text-[10px] text-[#c9a060] opacity-50 tracking-widest mt-4">
           #HaywoodHoppers · #WestAVLCoffee · #AVLLocal
         </p>
       </div>
