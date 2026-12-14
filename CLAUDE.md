@@ -76,7 +76,7 @@ Per-shop selloColor, layer and badge colors in src/data stay as they are.
 | 1 | Cooperative Coffee Roasters | North |
 | 2 | BattleCat Coffee Bar | South |
 | 3 | Flora & Forage | North |
-| 4 | Haywood Famous | North |
+| 4 | Dobra Tea | South |
 | 5 | Bad Manners Coffee | South |
 | 6 | Rowan Coffee | South |
 | 7 | Odd's Cafe | North |
@@ -86,11 +86,12 @@ Per-shop selloColor, layer and badge colors in src/data stay as they are.
 
 ## Bonus/Directory Stops
 - Firestorm Books & Coffee (Hygge Five anchor, Prague 1993)
+- The Hop West (ice cream, 721 Haywood Rd; added Dec 14, 2026, Hygge Five per John)
 - Asheville Kava X Coffee (demoted — gas station adjacent)
 - Deep Time Coffee (demoted — open only 4 days/week)
 
 ## Honorable Mentions
-- Dobra Tea West (strong candidate — tea-forward, excellent vibe)
+- Haywood Famous (core stop 4 until Dec 14, 2026; John swapped in Dobra Tea)
 - Potential New Boyfriend
 
 ## Core Stop Eligibility Rule

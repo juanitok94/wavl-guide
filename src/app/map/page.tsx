@@ -486,7 +486,8 @@ export default function MapPage() {
         <div className="flex flex-col gap-1.5">
           {coreStops.map((shop, i) => {
             const stamped = !!stamps[shop.id]
-            const showDivider = i === 4 // After stop 4, before stop 5
+            // I-240 sits where the route crosses from the north zone to the south zone
+            const showDivider = i > 0 && coreStops[i - 1].zone !== shop.zone
             return (
               <div key={shop.id}>
                 {showDivider && (

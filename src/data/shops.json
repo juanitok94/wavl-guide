@@ -890,7 +890,7 @@
       "reward": ""
     },
     "nearbyPassportStops": [
-      "haywood-famous",
+      "dobra-tea-house",
       "battlecat-coffee-bar"
     ],
     "multiLayer": true,
@@ -1033,8 +1033,8 @@
       "sun": "8AM\u20131PM, 7\u201310PM",
       "note": "Live music Thu\u2013Sun evenings. Closed Wednesday."
     },
-    "passportStop": 4,
-    "passportType": "core",
+    "passportStop": null,
+    "passportType": null,
     "streetSide": "north",
     "selloColor": "#1a3a6b",
     "selloPersonality": "hand-lettered Cuban caf\u00e9 stamp, warm and slightly worn",
@@ -1064,7 +1064,8 @@
     "website": "haywoodfamous.com",
     "placeId": "ChIJWZA8YICNWYgRP6jtlCK-9xs",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "note": "Was core stop 4 until 2026-12-14, when John swapped in Dobra Tea. Kept as a directory listing."
   },
   {
     "id": "one-world-brewing",
@@ -1380,7 +1381,7 @@
       "reward": ""
     },
     "nearbyPassportStops": [
-      "haywood-famous",
+      "dobra-tea-house",
       "bad-manners-coffee"
     ],
     "multiLayer": false,
@@ -1778,14 +1779,14 @@
   },
   {
     "id": "dobra-tea-house",
-    "name": "Dobra Tea House",
+    "name": "Dobra Tea",
     "address": "707 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
     "zip": "28806",
     "coordinates": [
-      -82.5917,
-      35.5782
+      -82.5920327,
+      35.5776976
     ],
     "layers": [
       "coffee"
@@ -1801,11 +1802,10 @@
       "fri": "10AM\u20137PM",
       "sat": "10AM\u20137PM",
       "sun": "10AM\u20137PM",
-      "note": "Food until 3PM. Tea service all day. Floor cushion seating."
+      "note": "Savory food until 3PM. Tea service all day. Floor cushion seating."
     },
-    "passportStop": null,
-    "passportType": "bonus",
-    "passportBonusNumber": 5,
+    "passportStop": 4,
+    "passportType": "core",
     "selloColor": "#5c3a6b",
     "selloPersonality": "delicate tea leaf pressed in ink, Czech bohemian elegance",
     "hygge": true,
@@ -1818,7 +1818,7 @@
       "ritualExperience": true
     },
     "stamp": {
-      "welcomeLine": "You found Dobra Tea House \ud83c\udf75",
+      "welcomeLine": "You found Dobra Tea \ud83c\udf75",
       "subLine": "This story started in Prague in 1993. It found its way to Haywood Road."
     },
     "story": {
@@ -1835,14 +1835,83 @@
     },
     "nearbyPassportStops": [
       "bad-manners-coffee",
-      "rowan-coffee"
+      "the-hop-west"
     ],
     "multiLayer": false,
     "instagram": "dobrateanc",
     "website": "dobrateanc.com",
     "placeId": null,
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-12-14",
+    "streetSide": "south",
+    "sourceUrl": "https://www.dobrateanc.com/",
+    "verifiedOn": "2026-12-14",
+    "geocodeSource": "Nominatim (OSM way 493928836, Dobra Tea West, 707 Haywood Road)",
+    "sourceNote": "Hours from dobrateanc.com (Open Daily 10am to 7pm, savory fare until 3pm), matching John's visit on 2026-12-14. dobratea.com/locations says daily 10am-8pm."
+  },
+  {
+    "id": "the-hop-west",
+    "name": "The Hop West",
+    "address": "721 Haywood Rd",
+    "city": "Asheville",
+    "state": "NC",
+    "zip": "28806",
+    "coordinates": [
+      -82.5923113,
+      35.5777285
+    ],
+    "layers": [
+      "food"
+    ],
+    "zone": "south",
+    "rating": null,
+    "reviewCount": null,
+    "hours": {
+      "mon": "12PM\u201310PM",
+      "tue": "12PM\u201310PM",
+      "wed": "12PM\u201310PM",
+      "thu": "12PM\u201310PM",
+      "fri": "12PM\u201310PM",
+      "sat": "12PM\u201310PM",
+      "sun": "12PM\u201310PM",
+      "note": "Handcrafted ice cream. Made at The Hop's own creamery on Haywood Road."
+    },
+    "passportStop": null,
+    "passportType": "bonus",
+    "passportBonusNumber": 5,
+    "selloColor": "#b3245e",
+    "selloPersonality": "ice cream cone stamp, playful soda-shop lettering",
+    "hygge": true,
+    "stamp": {
+      "welcomeLine": "You found The Hop \ud83c\udf66",
+      "subLine": "Made on Haywood Road. Scooped on Haywood Road."
+    },
+    "story": {
+      "headline": "Handcrafted ice cream, made just up the road.",
+      "body": "The Hop makes its ice cream at its own creamery on Haywood Road and scoops it here at The Hop West, a few doors past Dobra. It's the Haywood Road hive for families, tourists, and neighbors of every age.",
+      "insiderTip": "Save it for the end of the walk. It's open into the evening, long after the coffee shops close.",
+      "parkingNote": "Street parking. A few doors west of Dobra."
+    },
+    "offer": {
+      "active": false,
+      "type": "verbal",
+      "text": "",
+      "reward": ""
+    },
+    "nearbyPassportStops": [
+      "dobra-tea-house",
+      "bad-manners-coffee"
+    ],
+    "multiLayer": false,
+    "instagram": "hopicecreamnc",
+    "website": "hopicecreamnc.com",
+    "placeId": null,
+    "status": "confirmed-open",
+    "lastVerified": "2026-12-14",
+    "sourceUrl": "https://hopicecreamnc.com/west-asheville",
+    "verifiedOn": "2026-12-14",
+    "geocodeSource": "Nominatim (OSM way 493928839, The Hop West, 721 Haywood Road)",
+    "sourceNote": "Hours 'Daily 12-10pm' from the page body; the page's meta description says 1-9pm. Confirm with the shop."
   },
   {
     "id": "bebop-bottle-shop",
@@ -1985,8 +2054,8 @@
     "selloPersonality": "breakfast biscuit pressed in ink, warm and unpretentious",
     "hygge": false,
     "stamp": {
-      "welcomeLine": "You found West End Bakery ☕",
-      "subLine": "The most affordable good meal on Haywood Road. Free parking outside — unheard of."
+      "welcomeLine": "You found West End Bakery \u2615",
+      "subLine": "The most affordable good meal on Haywood Road. Free parking outside \u2014 unheard of."
     },
     "story": {
       "headline": "The breakfast biscuit anchor of the south end.",
