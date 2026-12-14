@@ -99,7 +99,9 @@ A shop must be open minimum 5 days per week to qualify
 as a core passport stop. Coffee or tea as primary mission.
 
 ## The Hygge Five
-A hidden collection of 5 stops where time slows down.
+A hidden collection of stops where time slows down. Six since
+Dec 14, 2026 (John kept the name): OWL, Flora, Bad Manners,
+Dobra Tea, Rowan, The Hop West.
 Currently under revision — do not modify hygge flags
 in shops.json without confirming with John first.
 

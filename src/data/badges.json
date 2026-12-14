@@ -43,12 +43,12 @@
   {
     "id": "hygge",
     "label": "Hygge Five",
-    "threshold": 5,
+    "threshold": 6,
     "type": "special",
     "icon": "🕯",
     "color": "#5a7a4a",
-    "description": "The five warmest rooms on Haywood Road. You found all of them.",
+    "description": "The warmest rooms on Haywood Road. You found all of them.",
     "compostela": false,
-    "note": "Unlocked by stamping all hygge:true shops — OWL, Forage at Flora, Bad Manners, Dobra Tea, Rowan, The Hop West (six until John picks who steps out)"
+    "note": "Unlocked by stamping all hygge:true shops — OWL, Forage at Flora, Bad Manners, Dobra Tea, Rowan, The Hop West"
   }
 ]

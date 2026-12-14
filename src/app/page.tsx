@@ -164,8 +164,8 @@ export default function Home() {
             The Hygge Five
           </p>
           <p className="font-serif italic text-sm text-[#1a3560] mt-1 leading-relaxed">
-            Five rooms where time slows. One began in Prague
-            in 1993. Find all five.
+            Six rooms where time slows. One began in Prague
+            in 1993. Find them all.
           </p>
           <div className="flex flex-wrap gap-2 mt-3">
             {hyggieFive.map(shop => (
