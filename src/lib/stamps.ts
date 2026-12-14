@@ -6,6 +6,15 @@ const STORAGE_KEY = 'haywood-hoppers-stamps'
 
 export type StampRecord = Record<string, string> // shopId → ISO date
 
+// Fired on window after a stamp is added or removed, so the menu's count updates at once.
+export const STAMPS_CHANGED = 'hopper-stamps-changed'
+
+function announce() {
+  try {
+    window.dispatchEvent(new Event(STAMPS_CHANGED))
+  } catch {}
+}
+
 export function getStamps(): StampRecord {
   if (typeof window === 'undefined') return {}
   try {
@@ -21,6 +30,7 @@ export function addStamp(shopId: string): StampRecord {
   if (!stamps[shopId]) {
     stamps[shopId] = new Date().toISOString()
     localStorage.setItem(STORAGE_KEY, JSON.stringify(stamps))
+    announce()
   }
   return stamps
 }
@@ -29,11 +39,13 @@ export function removeStamp(shopId: string): StampRecord {
   const stamps = getStamps()
   delete stamps[shopId]
   localStorage.setItem(STORAGE_KEY, JSON.stringify(stamps))
+  announce()
   return stamps
 }
 
 export function clearAllStamps(): void {
   localStorage.removeItem(STORAGE_KEY)
+  announce()
 }
 
 export function isStamped(shopId: string): boolean {

@@ -3,6 +3,8 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import SiteNav from '@/components/SiteNav'
+import Stamp from '@/components/Stamp'
 import shopsData from '@/data/shops.json'
 import badgesData from '@/data/badges.json'
 import { getStamps, type StampRecord } from '@/lib/stamps'
@@ -15,9 +17,6 @@ const badges = badgesData as any[]
 const coreStops = shops
   .filter(s => s.passportType === 'core')
   .sort((a, b) => a.passportStop - b.passportStop)
-
-const northStops = coreStops.filter(s => s.zone === 'north')
-const southStops = coreStops.filter(s => s.zone === 'south')
 
 export default function PassportPage() {
   const { phone, loaded: phoneLoaded } = usePhone()
@@ -81,15 +80,10 @@ export default function PassportPage() {
     <main className="min-h-screen bg-[#f5f0e8] text-[#0d1f3c]">
 
       {/* HEADER */}
-      <div className="bg-[#0d1f3c] px-6 py-8 text-center border-b-4 border-[#c9a060]">
-        <Link
-          href="/"
-          className="font-mono text-[10px] tracking-widest text-[#c9a060] opacity-60
-                     hover:opacity-100 transition-opacity uppercase"
-        >
-          ← Haywood Hoppers
-        </Link>
-        <h1 className="font-serif text-3xl font-black text-[#f5f0e8] mt-3">
+      <header className="bg-[#0d1f3c] border-b-4 border-[#c9a060]">
+      <SiteNav />
+      <div className="px-6 pb-8 pt-5 text-center">
+        <h1 className="font-serif text-3xl font-black text-[#f5f0e8]">
           Your Passport
         </h1>
         <p className="text-[#c9a060] text-sm italic mt-1 opacity-70">
@@ -99,6 +93,7 @@ export default function PassportPage() {
           {coreStamped === 10 && 'All stamps collected. True Local.'}
         </p>
       </div>
+      </header>
 
       {/* PROGRESS BAR */}
       <div className="max-w-lg mx-auto px-6 pt-6">
@@ -151,45 +146,9 @@ export default function PassportPage() {
       {/* STAMP GRID */}
       <div className="max-w-lg mx-auto px-6 py-6">
 
-        {/* North section */}
-        <div className="flex items-center gap-3 mb-4">
-          <p className="font-mono text-[10px] tracking-widest text-[#1a3560] opacity-60 uppercase whitespace-nowrap">
-            North of I-240
-          </p>
-          <div className="flex-1 border-t border-dashed border-[#1a3560] opacity-30" />
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 mb-4">
-          {northStops.map(shop => (
-            <StampCard
-              key={shop.id}
-              shop={shop}
-              stamped={!!stamps[shop.id]}
-              stampDate={stamps[shop.id]}
-              mounted={mounted}
-            />
-          ))}
-        </div>
-
-        {/* I-240 divider */}
-        <div className="flex items-center gap-3 my-5">
-          <div className="flex-1 h-px bg-[#c9a060] opacity-40" />
-          <span className="font-mono text-[10px] text-[#7d5f24] tracking-widest px-2">
-            I-240
-          </span>
-          <div className="flex-1 h-px bg-[#c9a060] opacity-40" />
-        </div>
-
-        {/* South section */}
-        <div className="flex items-center gap-3 mb-4">
-          <p className="font-mono text-[10px] tracking-widest text-[#1a3560] opacity-60 uppercase whitespace-nowrap">
-            South of I-240
-          </p>
-          <div className="flex-1 border-t border-dashed border-[#1a3560] opacity-30" />
-        </div>
-
+        {/* One grid for the whole road, stop 1 to 10 */}
         <div className="grid grid-cols-2 gap-3">
-          {southStops.map(shop => (
+          {coreStops.map(shop => (
             <StampCard
               key={shop.id}
               shop={shop}
@@ -268,7 +227,7 @@ function StampCard({
       href={`/stop/${shop.id}`}
       className={`
         relative flex flex-col items-center justify-center p-4 rounded-sm
-        border text-center transition-all min-h-[140px] group
+        border text-center transition-all min-h-[170px] group
         ${stamped
           ? 'bg-white/80 border-[#1a3560]/30 shadow-sm'
           : 'bg-white/30 border-dashed border-[#1a3560]/20 hover:bg-white/50'
@@ -276,30 +235,13 @@ function StampCard({
       `}
     >
       {/* Stop number */}
-      <span className="absolute top-2 left-2 font-mono text-[10px] text-[#1a3560] opacity-40">
-        #{shop.passportStop}
+      <span className="absolute top-2 left-2 font-mono text-[11px] text-[#1a3560] opacity-70">
+        No. {shop.passportStop}
       </span>
 
-      {/* Sello / stamp circle */}
-      <div
-        className={`
-          w-14 h-14 rounded-full flex items-center justify-center
-          transition-all duration-500 mb-2
-          ${stamped
-            ? 'scale-100 opacity-100'
-            : 'scale-75 opacity-20'
-          }
-        `}
-        style={{
-          backgroundColor: stamped ? shop.selloColor : '#d4cfc5',
-          border: stamped ? `2px solid ${shop.selloColor}` : '2px dashed #1a356040',
-        }}
-      >
-        {stamped ? (
-          <span className="text-white text-lg">✓</span>
-        ) : (
-          <span className="text-[#1a3560] opacity-30 text-lg">?</span>
-        )}
+      {/* Passport stamp: pale outline until collected, then inked in the shop's colour */}
+      <div className="mb-2">
+        <Stamp shop={shop} stamped={stamped && mounted} size={96} dateLabel={formattedDate} />
       </div>
 
       {/* Shop name */}

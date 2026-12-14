@@ -1,8 +1,11 @@
 // /src/app/map/page.tsx
 'use client'
 
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import Link from 'next/link'
+import SiteNav from '@/components/SiteNav'
+import { shortNameOf } from '@/lib/names'
+import { spreadLabels } from '@/lib/mapLabels'
 import shopsData from '@/data/shops.json'
 import layersData from '@/data/layers.json'
 import { getStamps, type StampRecord } from '@/lib/stamps'
@@ -19,14 +22,11 @@ const maxLon = Math.max(...allLons)
 const lonSpan = maxLon - minLon || 1
 
 function lonToPercent(lon: number, flip: boolean): number {
-  // Default: East (less negative) = left, West (more negative) = right
-  // Flipped: West = left, East = right
+  // Default: West (more negative) = left, East (less negative) = right, as on a real map.
+  // Flipped: East = left, West = right (the walking direction, from stop 1).
   const pct = ((lon - minLon) / lonSpan) * 100
   return flip ? 100 - pct : pct
 }
-
-// I-240 approximate longitude (between stop 4 and stop 5)
-const I240_LON = -82.5857
 
 // Sort core stops for the route line
 const coreStops = shops
@@ -35,12 +35,30 @@ const coreStops = shops
 
 const bonusStops = shops.filter(s => s.passportType === 'bonus')
 
+// How far the numbered pins' circles sit from the road, in px (centre of the circle).
+const PIN_OFFSET = 112
+const ROAD_HEIGHT = 372
+const ROAD_MID = ROAD_HEIGHT / 2
+
 export default function MapPage() {
   const [stamps, setStamps] = useState<StampRecord>({})
   const [mounted, setMounted] = useState(false)
   const [activeLayers, setActiveLayers] = useState<Set<string>>(new Set(['coffee']))
   const [selectedStop, setSelectedStop] = useState<string | null>(null)
   const [flipped, setFlipped] = useState(false)
+  // Map width in px, so pins can be spread just enough to clear each other.
+  const roadRef = useRef<HTMLDivElement>(null)
+  const [roadWidth, setRoadWidth] = useState(326)
+
+  useEffect(() => {
+    const el = roadRef.current
+    if (!el) return
+    const measure = () => setRoadWidth(el.clientWidth || 326)
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   useEffect(() => {
     setStamps(getStamps())
@@ -79,25 +97,31 @@ export default function MapPage() {
 
   const coreStamped = coreStops.filter(s => stamps[s.id]).length
 
+  // Numbered pins: true spot on the road, pin slid sideways in a row above or below.
+  const labelGapPx = Math.min(64, (roadWidth - 8) / 5)
+  const pinSpots = useMemo(() => {
+    const out = spreadLabels(
+      coreStops.map(s => ({ id: s.id, x: lonToPercent(s.coordinates[0], flipped) })),
+      (labelGapPx / roadWidth) * 100,
+    )
+    return new Map(out.map(o => [o.id, o]))
+  }, [flipped, labelGapPx, roadWidth])
+
   return (
     <main className="min-h-screen bg-[#f5f0e8] text-[#0d1f3c]">
 
       {/* HEADER */}
-      <div className="bg-[#0d1f3c] px-6 py-6 text-center border-b-4 border-[#c9a060]">
-        <Link
-          href="/"
-          className="font-mono text-[10px] tracking-widest text-[#c9a060] opacity-60
-                     hover:opacity-100 transition-opacity uppercase"
-        >
-          ← Haywood Road Ledger
-        </Link>
-        <h1 className="font-serif text-3xl font-black text-[#f5f0e8] mt-2">
-          The Map
-        </h1>
-        <p className="text-[#c9a060] text-sm italic mt-1 opacity-70">
-          10 stops. One road. Walk it.
-        </p>
-      </div>
+      <header className="bg-[#0d1f3c] border-b-4 border-[#c9a060]">
+        <SiteNav />
+        <div className="px-6 pb-6 pt-4 text-center">
+          <h1 className="font-serif text-3xl font-black text-[#f5f0e8]">
+            The Map
+          </h1>
+          <p className="text-[#c9a060] text-sm italic mt-1 opacity-70">
+            10 stops. One road. Walk it.
+          </p>
+        </div>
+      </header>
 
       {/* LAYER FILTERS */}
       <div className="max-w-2xl mx-auto px-4 pt-5">
@@ -137,7 +161,7 @@ export default function MapPage() {
           {/* Direction labels + flip toggle */}
           <div className="flex justify-between items-center mb-2">
             <span className="font-mono text-[9px] tracking-widest text-[#1a3560] opacity-40 uppercase">
-              {flipped ? '← West' : '← East'}
+              {flipped ? '← East' : '← West'}
             </span>
             <button
               onClick={() => setFlipped(f => !f)}
@@ -148,12 +172,12 @@ export default function MapPage() {
               ⇄ Flip
             </button>
             <span className="font-mono text-[9px] tracking-widest text-[#1a3560] opacity-40 uppercase">
-              {flipped ? 'East →' : 'West →'}
+              {flipped ? 'West →' : 'East →'}
             </span>
           </div>
 
           {/* The road */}
-          <div className="relative h-[340px]">
+          <div ref={roadRef} className="relative" style={{ height: ROAD_HEIGHT }}>
 
             {/* Road line */}
             <div
@@ -161,59 +185,39 @@ export default function MapPage() {
               style={{ top: '50%', transform: 'translateY(-50%)' }}
             />
 
-            {/* I-240 crossing */}
+            {/* Cross streets at each end of the walk */}
             <div
-              className="absolute top-0 bottom-0 w-px transition-all duration-500"
-              style={{ left: `${lonToPercent(I240_LON, flipped)}%` }}
-            >
-              <div className="absolute inset-0 bg-[#c9a060] opacity-30" />
-              <div className="absolute top-2 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                <span className="font-mono text-[8px] text-[#7d5f24] tracking-widest bg-[#f5f0e8]/80 px-1.5 py-0.5 rounded-sm">
-                  I-240
-                </span>
-              </div>
-            </div>
-
-            {/* Secondary street labels */}
-            <div
-              className="absolute font-mono text-[8px] tracking-widest text-[#1a3560] opacity-30 uppercase"
-              style={{ top: '24px', left: `${lonToPercent(-82.576, flipped)}%`, transform: 'translateX(-50%)' }}
+              className="absolute font-mono text-[8px] tracking-widest text-[#1a3560] opacity-40 uppercase transition-all duration-500"
+              style={{ bottom: '0px', left: `${lonToPercent(-82.576, flipped)}%`, transform: 'translateX(-50%)' }}
             >
               Riverview Dr
             </div>
             <div
-              className="absolute font-mono text-[8px] tracking-widest text-[#1a3560] opacity-30 uppercase"
-              style={{ top: '24px', left: `${lonToPercent(-82.598, flipped)}%`, transform: 'translateX(-50%)' }}
+              className="absolute font-mono text-[8px] tracking-widest text-[#1a3560] opacity-40 uppercase transition-all duration-500"
+              style={{ bottom: '0px', left: `${lonToPercent(-82.598, flipped)}%`, transform: 'translateX(-50%)' }}
             >
               Patton Ave
             </div>
 
-            {/* Zone labels */}
-            {(() => {
-              const i240pct = lonToPercent(I240_LON, flipped)
-              const northCenter = flipped
-                ? i240pct + (100 - i240pct) / 2
-                : i240pct / 2
-              const southCenter = flipped
-                ? i240pct / 2
-                : i240pct + (100 - i240pct) / 2
-              return (
-                <>
-                  <div
-                    className="absolute font-mono text-[8px] tracking-widest text-[#1a3560] opacity-30 uppercase transition-all duration-500"
-                    style={{ top: '8px', left: `${northCenter}%`, transform: 'translateX(-50%)' }}
-                  >
-                    West Haywood
-                  </div>
-                  <div
-                    className="absolute font-mono text-[8px] tracking-widest text-[#1a3560] opacity-30 uppercase transition-all duration-500"
-                    style={{ top: '8px', left: `${southCenter}%`, transform: 'translateX(-50%)' }}
-                  >
-                    East Haywood
-                  </div>
-                </>
-              )
-            })()}
+            {/* Leader lines from each numbered pin back to its true spot on the road */}
+            <svg className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true">
+              {coreStops.map(shop => {
+                const spot = pinSpots.get(shop.id)
+                if (!spot) return null
+                const above = spot.row === 'above'
+                return (
+                  <g key={shop.id}>
+                    <line
+                      x1={`${spot.x0}%`} y1={ROAD_MID}
+                      x2={`${spot.x}%`} y2={ROAD_MID + (above ? -1 : 1) * (PIN_OFFSET - 14)}
+                      stroke="#1a3560" strokeOpacity="0.3" strokeWidth="1"
+                      className="transition-all duration-500"
+                    />
+                    <circle cx={`${spot.x0}%`} cy={ROAD_MID} r="3" fill={shop.selloColor} />
+                  </g>
+                )
+              })}
+            </svg>
 
             {/* Non-passport layer dots (background) */}
             {visibleShops
@@ -271,45 +275,37 @@ export default function MapPage() {
               )
             })}
 
-            {/* Core passport stops (largest, numbered) */}
+            {/* Core passport stops (largest, numbered), spread so none overlap */}
             {coreStops.map(shop => {
-              const x = lonToPercent(shop.coordinates[0], flipped) + (shop.passportStop === 10 ? 1.5 : 0)
+              const spot = pinSpots.get(shop.id)
+              if (!spot) return null
               const stamped = !!stamps[shop.id]
-              // Alternate above/below road for readability
-              const above = shop.passportStop % 2 === 1
-              const yOffset = above ? -40 : 40
+              const above = spot.row === 'above'
               return (
                 <button
                   key={shop.id}
                   onClick={() => setSelectedStop(selectedStop === shop.id ? null : shop.id)}
-                  className="absolute flex flex-col items-center transition-all duration-200 hover:z-20 group"
+                  aria-label={`Stop ${shop.passportStop}, ${shop.name}${stamped ? ', stamped' : ''}`}
+                  className={`absolute flex items-center transition-all duration-500 hover:z-20 group
+                              ${above ? 'flex-col-reverse' : 'flex-col'}`}
                   style={{
-                    left: `${x}%`,
-                    top: `calc(50% + ${yOffset}px)`,
-                    transform: 'translate(-50%, -50%)',
+                    left: `${spot.x}%`,
+                    top: `calc(50% ${above ? '-' : '+'} ${PIN_OFFSET}px)`,
+                    width: `${labelGapPx - 4}px`,
+                    transform: `translate(-50%, ${above ? 'calc(-100% + 14px)' : '-14px'})`,
                   }}
                 >
-                  {/* Connector line to road */}
-                  <div
-                    className="absolute w-px bg-[#1a3560]/15"
-                    style={{
-                      height: `${Math.abs(yOffset) - 14}px`,
-                      top: above ? '100%' : 'auto',
-                      bottom: above ? 'auto' : '100%',
-                    }}
-                  />
-
                   {/* Marker circle */}
                   <div
                     className={`
-                      w-7 h-7 rounded-full flex items-center justify-center
+                      w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0
                       text-xs font-mono font-bold transition-all duration-300
                       group-hover:scale-110
                       ${selectedStop === shop.id ? 'scale-110 ring-2 ring-[#c9a060]' : ''}
-                      ${stamped ? 'text-white shadow-sm' : 'text-white/70'}
+                      ${stamped ? 'text-white shadow-sm' : 'text-white/80'}
                     `}
                     style={{
-                      backgroundColor: stamped ? shop.selloColor : `${shop.selloColor}88`,
+                      backgroundColor: stamped ? shop.selloColor : `${shop.selloColor}99`,
                     }}
                   >
                     {stamped ? '✓' : shop.passportStop}
@@ -317,10 +313,11 @@ export default function MapPage() {
 
                   {/* Name label */}
                   <p className={`
-                    text-center font-mono text-[9px] text-[#0d1f3c] mt-1 leading-tight w-16 break-words
-                    ${stamped ? 'text-[#0d1f3c]' : 'text-[#1a3560] opacity-60'}
+                    text-center font-mono text-[9.5px] tracking-tight leading-tight w-full break-words
+                    ${above ? 'mb-1' : 'mt-1'}
+                    ${stamped ? 'text-[#0d1f3c] font-bold' : 'text-[#1a3560] opacity-80'}
                   `}>
-                    {shop.name}
+                    {shortNameOf(shop)}
                   </p>
                 </button>
               )
@@ -484,19 +481,10 @@ export default function MapPage() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          {coreStops.map((shop, i) => {
+          {coreStops.map(shop => {
             const stamped = !!stamps[shop.id]
-            // I-240 sits where the route crosses from the north zone to the south zone
-            const showDivider = i > 0 && coreStops[i - 1].zone !== shop.zone
             return (
               <div key={shop.id}>
-                {showDivider && (
-                  <div className="flex items-center gap-3 my-2">
-                    <div className="flex-1 h-px bg-[#c9a060] opacity-30" />
-                    <span className="font-mono text-[9px] text-[#7d5f24] tracking-widest">I-240</span>
-                    <div className="flex-1 h-px bg-[#c9a060] opacity-30" />
-                  </div>
-                )}
                 <Link
                   href={`/stop/${shop.id}`}
                   className="flex items-center gap-2.5 p-2.5 bg-white/40 border border-[#1a3560]/10

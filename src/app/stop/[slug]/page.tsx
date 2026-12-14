@@ -9,6 +9,8 @@ import { getStamps, addStamp, type StampRecord } from '@/lib/stamps'
 import { usePhone } from '@/lib/usePhone'
 import { getProgress } from '@/lib/passportApi'
 import PhoneModal from '@/components/PhoneModal'
+import SiteNav from '@/components/SiteNav'
+import Stamp from '@/components/Stamp'
 
 const shops = shopsData as any[]
 const trivia = triviaData as any[]
@@ -76,8 +78,6 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
   const coreIndex = coreStops.findIndex(s => s.id === slug)
   const prevStop = coreIndex > 0 ? coreStops[coreIndex - 1] : null
   const nextStop = coreIndex < coreStops.length - 1 ? coreStops[coreIndex + 1] : null
-  // Is this the I-240 crossing? (going from stop 4 → 5)
-  const crossingI240 = prevStop?.zone === 'north' && shop.zone === 'south'
 
   function handleStamp() {
     if (stamped) return
@@ -108,24 +108,17 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
       )} */}
 
       {/* HEADER — colored by sello */}
+      <header className="border-b-4 border-[#c9a060]">
+      <div className="bg-[#0d1f3c]">
+        <SiteNav />
+      </div>
       <div
-        className="px-6 py-14 text-center border-b-4"
-        style={{
-          backgroundColor: shop.selloColor,
-          borderBottomColor: '#c9a060',
-        }}
+        className="px-6 pb-14 pt-8 text-center"
+        style={{ backgroundColor: shop.selloColor }}
       >
-        <Link
-          href="/passport"
-          className="font-mono text-[10px] tracking-widest text-white/60
-                     hover:text-white/90 transition-opacity uppercase"
-        >
-          ← Passport
-        </Link>
-
         {isCore && (
-          <p className="font-mono text-[10px] tracking-widest text-white/50 uppercase mt-3">
-            Stop {shop.passportStop} of 10 · {shop.zone === 'north' ? 'East' : 'West'} Haywood
+          <p className="font-mono text-[11px] tracking-widest text-white/70 uppercase">
+            Stop {shop.passportStop} of 10 · Haywood Road
           </p>
         )}
 
@@ -149,6 +142,7 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
           </p>
         )}
       </div>
+      </header>
 
       <div className="max-w-lg mx-auto px-6 py-8">
 
@@ -177,12 +171,16 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
               borderColor: shop.selloColor,
             }}
           >
-            {/* Stamp circle */}
-            <div
-              className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-3"
-              style={{ backgroundColor: shop.selloColor }}
-            >
-              <span className="text-white text-3xl">✓</span>
+            {/* Passport stamp, inked in the shop's colour */}
+            <div className="mx-auto mb-3 flex justify-center">
+              <Stamp
+                shop={shop}
+                stamped
+                size={140}
+                dateLabel={stamps[slug]
+                  ? new Date(stamps[slug]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+                  : null}
+              />
             </div>
 
             <p className="font-serif text-lg font-bold text-[#0d1f3c]">
@@ -398,17 +396,6 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
         {/* PREV / NEXT NAV */}
         {isCore && (
           <div className="mt-10">
-            {/* I-240 crossing callout */}
-            {crossingI240 && (
-              <div className="flex items-center gap-3 mb-4">
-                <div className="flex-1 h-px bg-[#c9a060] opacity-40" />
-                <span className="font-mono text-[10px] text-[#7d5f24] tracking-widest px-2">
-                  You crossed I-240
-                </span>
-                <div className="flex-1 h-px bg-[#c9a060] opacity-40" />
-              </div>
-            )}
-
             <div className="flex gap-3">
               {prevStop ? (
                 <Link

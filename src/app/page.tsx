@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import SiteNav from '@/components/SiteNav'
 import shopsData from '@/data/shops.json'
 import layersData from '@/data/layers.json'
 
@@ -16,7 +17,9 @@ export default function Home() {
     <main className="min-h-screen bg-[#f5f0e8] text-[#0d1f3c]">
 
       {/* HEADER */}
-      <div className="bg-[#0d1f3c] px-6 py-10 text-center border-b-4 border-[#c9a060]">
+      <header className="bg-[#0d1f3c] border-b-4 border-[#c9a060]">
+      <SiteNav showHome={false} />
+      <div className="px-6 pb-10 pt-4 text-center">
         <p className="text-[#c9a060] text-xs tracking-[0.3em] uppercase mb-2 font-mono">
            West Asheville, NC
         </p>
@@ -33,6 +36,7 @@ export default function Home() {
           <span>☕</span><span>✦</span><span>☕</span>
         </div>
       </div>
+      </header>
 
       {/* INTRO */}
       <div className="max-w-2xl mx-auto px-6 py-10">
@@ -43,8 +47,7 @@ export default function Home() {
         </p>
         <p className="font-serif text-lg leading-relaxed text-[#0d1f3c] mt-4">
           This passport is a way to walk it. Start on the east
-          end and keep going. After I-240 it gets quieter. That's
-          where the road opens up.
+          end and keep going west, one stamp at a time.
         </p>
 
         {/* CTA */}
@@ -76,51 +79,9 @@ export default function Home() {
           <div className="flex-1 border-t border-dashed border-[#1a3560] opacity-30" />
         </div>
 
-        {/* East Haywood stops */}
-        <p className="font-mono text-[11px] tracking-widest text-[#1a3560] opacity-80 uppercase mb-4 border-l-2 border-[#c9a060]/40 pl-3">
-          East Haywood
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-          {coreStops.filter(s => s.zone === 'north').map(shop => (
-            <Link
-              key={shop.id}
-              href={`/stop/${shop.id}`}
-              className="flex items-center gap-3 p-4 bg-white/70 border border-[#1a3560]/20
-                         rounded-sm hover:bg-white/80 hover:-translate-y-0.5
-                         shadow-[0_2px_8px_rgba(13,31,60,0.08)]
-                         hover:shadow-[0_4px_16px_rgba(13,31,60,0.14)]
-                         transition-all duration-200 group"
-            >
-              <span
-                className="w-9 h-9 rounded-full flex items-center justify-center
-                           text-white text-xs font-mono font-bold flex-shrink-0"
-                style={{ backgroundColor: shop.selloColor }}
-              >
-                {shop.passportStop}
-              </span>
-              <div className="flex-1 min-w-0">
-                <p className="font-serif font-bold text-[#0d1f3c] text-base truncate">
-                  {shop.name}
-                </p>
-                <p className="font-mono text-[11px] text-[#1a3560] opacity-80">
-                  {shop.address}
-                </p>
-              </div>
-              <span className="text-[#1a3560] text-lg opacity-40 group-hover:opacity-70 transition-all">
-                ›
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        {/* West Haywood stops */}
-        <p className="font-mono text-[11px] tracking-widest text-[#1a3560] opacity-80 uppercase mb-4 border-l-2 border-[#c9a060]/40 pl-3">
-          West Haywood
-        </p>
-
+        {/* One list for the whole road, stop 1 to 10 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {coreStops.filter(s => s.zone === 'south').map(shop => (
+          {coreStops.map(shop => (
             <Link
               key={shop.id}
               href={`/stop/${shop.id}`}
