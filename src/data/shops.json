@@ -1852,6 +1852,7 @@
   {
     "id": "the-hop-west",
     "name": "The Hop West",
+    "shortName": "The Hop",
     "address": "721 Haywood Rd",
     "city": "Asheville",
     "state": "NC",

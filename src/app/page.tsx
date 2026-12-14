@@ -174,7 +174,7 @@ export default function Home() {
                 className="text-xs font-mono px-2 py-1 rounded-sm text-white opacity-80"
                 style={{ backgroundColor: shop.selloColor }}
               >
-                {shop.name.split(' ')[0]}
+                {shop.shortName ?? shop.name.split(' ')[0]}
               </span>
             ))}
           </div>
