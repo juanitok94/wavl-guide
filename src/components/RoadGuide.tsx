@@ -5,10 +5,14 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import layersData from '@/data/layers.json'
+import bestOfData from '@/data/bestOf.json'
 import { rankedPlaces, formatFollowers, FOLLOWER_CUTOFF, type RankedPlace } from '@/lib/ranking'
 
 const layers = layersData as any[]
-const places = rankedPlaces()
+// The guide is a hand-picked sampling, not every business on the road.
+// Edit src/data/bestOf.json to change who makes the cut.
+const bestIds = new Set((bestOfData as { ids: string[] }).ids)
+const places = rankedPlaces().filter(p => bestIds.has(p.shop.id))
 
 // Only offer filters that have at least one place behind them.
 const countFor = (id: string) =>
@@ -42,8 +46,8 @@ export default function RoadGuide() {
       </div>
       <p className="font-serif italic text-sm text-[#1a3560] opacity-70 mb-5">
         {anyCounts
-          ? 'Ranked by the neighborhood itself: the places with the biggest Instagram followings come first.'
-          : 'Every place on the road, east to west.'}
+          ? 'A hand-picked sampling of the road. The places with the biggest Instagram followings come first.'
+          : 'A hand-picked sampling of the road, east to west.'}
       </p>
 
       {/* Category buttons: one tap shows every place of that kind */}

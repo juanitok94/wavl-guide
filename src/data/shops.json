@@ -60,6 +60,59 @@
     "lastVerified": "2026-03-15"
   },
   {
+    "city": "Asheville",
+    "state": "NC",
+    "zip": "28806",
+    "zone": "north",
+    "rating": null,
+    "reviewCount": null,
+    "passportStop": null,
+    "passportType": null,
+    "selloPersonality": null,
+    "hygge": false,
+    "stamp": null,
+    "offer": {
+      "active": false,
+      "type": "verbal",
+      "text": "",
+      "reward": ""
+    },
+    "nearbyPassportStops": [],
+    "multiLayer": false,
+    "placeId": null,
+    "status": "confirmed-open",
+    "lastVerified": "2026-12-15",
+    "id": "taco-billy",
+    "name": "Taco Billy",
+    "address": "201 Haywood Rd",
+    "coordinates": [
+      -82.574,
+      35.5797
+    ],
+    "layers": [
+      "food"
+    ],
+    "selloColor": "#b5451b",
+    "hours": {
+      "mon": "closed",
+      "tue": "7AM\u20133PM",
+      "wed": "7AM\u20133PM",
+      "thu": "7AM\u20133PM",
+      "fri": "7AM\u20133PM",
+      "sat": "7AM\u20133PM",
+      "sun": "7AM\u20133PM",
+      "note": "Breakfast and lunch tacos."
+    },
+    "story": {
+      "headline": "Breakfast tacos at the east end. Look for the red billy goat.",
+      "body": "Taco Billy makes breakfast and lunch tacos at the start of the road, with vegetarian and gluten-free options and local beer and kombucha. The breakfast tacos are named for famous Billys, from the Billy Holiday to the Billy Joel.",
+      "insiderTip": "Breakfast tacos all day. The big red billy goat on the side of the building is how you know you're there.",
+      "parkingNote": "Street parking."
+    },
+    "instagram": "tacobillyasheville",
+    "website": null
+  },
+  {
     "id": "short-street-cakes",
     "name": "Short Street Cakes",
     "address": "225 Haywood Rd",
@@ -1498,6 +1551,59 @@
     "lastVerified": "2026-03-15"
   },
   {
+    "city": "Asheville",
+    "state": "NC",
+    "zip": "28806",
+    "zone": "south",
+    "rating": null,
+    "reviewCount": null,
+    "passportStop": null,
+    "passportType": null,
+    "selloPersonality": null,
+    "hygge": false,
+    "stamp": null,
+    "offer": {
+      "active": false,
+      "type": "verbal",
+      "text": "",
+      "reward": ""
+    },
+    "nearbyPassportStops": [],
+    "multiLayer": false,
+    "placeId": null,
+    "status": "confirmed-open",
+    "lastVerified": "2026-12-15",
+    "id": "sunny-point-cafe",
+    "name": "Sunny Point Caf\u00e9",
+    "address": "626 Haywood Rd",
+    "coordinates": [
+      -82.5893,
+      35.5784
+    ],
+    "layers": [
+      "food"
+    ],
+    "selloColor": "#2A7A4A",
+    "hours": {
+      "mon": "8:30AM\u20132PM",
+      "tue": "8:30AM\u20132PM",
+      "wed": "8:30AM\u20132PM",
+      "thu": "8:30AM\u20132PM",
+      "fri": "8:30AM\u20132PM",
+      "sat": "8:30AM\u20132PM",
+      "sun": "8:30AM\u20132PM",
+      "note": "Breakfast, brunch and lunch every day. Closed Thanksgiving."
+    },
+    "story": {
+      "headline": "West Asheville's brunch institution. Carrot hotcakes and shrimp and grits.",
+      "body": "Sunny Point serves farm-to-table breakfast, brunch and lunch every day, with comfort food done carefully, daily specials and a cocktail list for the brunch crowd. The carrot hotcakes and the shrimp and grits are the dishes people come back for.",
+      "insiderTip": "Weekends get busy and takeout pauses on Saturdays and Sundays. Come on a weekday morning for an easier table.",
+      "parkingNote": "Paid lot directly across Haywood Road."
+    },
+    "instagram": "sunnypointcafe",
+    "website": "www.sunnypointcafe.com"
+  },
+  {
     "id": "oyster-house-brewing",
     "name": "Oyster House Brewing Company",
     "address": "625 Haywood Rd",
@@ -2831,6 +2937,59 @@
     "lastVerified": "2026-03-15"
   },
   {
+    "city": "Asheville",
+    "state": "NC",
+    "zip": "28806",
+    "zone": "south",
+    "rating": null,
+    "reviewCount": null,
+    "passportStop": null,
+    "passportType": null,
+    "selloPersonality": null,
+    "hygge": false,
+    "stamp": null,
+    "offer": {
+      "active": false,
+      "type": "verbal",
+      "text": "",
+      "reward": ""
+    },
+    "nearbyPassportStops": [],
+    "multiLayer": false,
+    "placeId": null,
+    "status": "confirmed-open",
+    "lastVerified": "2026-12-15",
+    "id": "the-odd",
+    "name": "The Odd",
+    "address": "1045 Haywood Rd",
+    "coordinates": [
+      -82.6044,
+      35.582
+    ],
+    "layers": [
+      "bars"
+    ],
+    "selloColor": "#2A6090",
+    "hours": {
+      "mon": "See events",
+      "tue": "See events",
+      "wed": "See events",
+      "thu": "See events",
+      "fri": "See events",
+      "sat": "See events",
+      "sun": "See events",
+      "note": "Live music, comedy, trivia, poetry and dance parties. Check the event calendar."
+    },
+    "story": {
+      "headline": "Dive bar, music room and cabinet of oddities at the west end.",
+      "body": "The Odd is a neighborhood bar and event room with a collection of oddities on the walls. The calendar runs from live music and comedy to trivia, poetry, art shows and dance parties.",
+      "insiderTip": "Pair it with Leo's next door: dinner at Leo's, then a show at The Odd.",
+      "parkingNote": "Street parking."
+    },
+    "instagram": "theoddavl",
+    "website": "linktr.ee/theoddavl"
+  },
+  {
     "id": "leos-house-of-thirst",
     "name": "Leo's House of Thirst",
     "address": "1055 Haywood Rd",
@@ -2842,7 +3001,8 @@
       35.5823954
     ],
     "layers": [
-      "bars"
+      "bars",
+      "food"
     ],
     "zone": "south",
     "rating": 4.7,
@@ -2876,7 +3036,7 @@
       "reward": ""
     },
     "nearbyPassportStops": [],
-    "multiLayer": false,
+    "multiLayer": true,
     "instagram": "leosavl",
     "website": null,
     "placeId": "ChIJY5oBL9aNWYgRMle9Jx5CQcE",
