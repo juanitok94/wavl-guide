@@ -9,7 +9,7 @@ import shopsData from '@/data/shops.json'
 import followersData from '@/data/followers.json'
 
 /** Places at or above this many followers are marked as the road's most followed. */
-export const FOLLOWER_CUTOFF = 30000
+export const FOLLOWER_CUTOFF = 10000
 
 const shops = shopsData as any[]
 const followers = followersData as Record<string, number | null>

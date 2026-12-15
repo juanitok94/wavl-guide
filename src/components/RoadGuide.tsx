@@ -11,11 +11,14 @@ const layers = layersData as any[]
 const places = rankedPlaces()
 
 // Only offer filters that have at least one place behind them.
+const countFor = (id: string) =>
+  id === 'all' ? places.length : places.filter(p => p.shop.layers?.includes(id)).length
+
 const PILLS = [
-  { id: 'all', label: 'Everything', icon: '✦' },
+  { id: 'all', label: 'Everything', icon: '✦', count: countFor('all') },
   ...layers
-    .filter(l => places.some(p => p.shop.layers?.includes(l.id)))
-    .map(l => ({ id: l.id as string, label: l.label as string, icon: l.icon as string })),
+    .map(l => ({ id: l.id as string, label: l.label as string, icon: l.icon as string, count: countFor(l.id) }))
+    .filter(l => l.count > 0),
 ]
 
 const layerById = Object.fromEntries(layers.map(l => [l.id, l]))
@@ -43,8 +46,8 @@ export default function RoadGuide() {
           : 'Every place on the road, east to west.'}
       </p>
 
-      {/* Filter pills, sized for a thumb */}
-      <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter places">
+      {/* Category buttons: one tap shows every place of that kind */}
+      <div className="grid grid-cols-3 gap-2 mb-6" role="group" aria-label="Show places by kind">
         {PILLS.map(pill => {
           const on = active === pill.id
           return (
@@ -53,14 +56,15 @@ export default function RoadGuide() {
               type="button"
               onClick={() => setActive(pill.id)}
               aria-pressed={on}
-              className={`flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-full text-xs font-mono
-                          transition-all border
+              className={`flex flex-col items-center justify-center gap-1 min-h-[76px] px-1 py-2
+                          rounded-sm border text-center transition-all
                           ${on
-                            ? 'bg-[#0d1f3c] text-[#c9a060] border-[#0d1f3c]'
-                            : 'bg-white/50 border-[#1a3560]/25 text-[#1a3560] hover:bg-white/80'}`}
+                            ? 'bg-[#0d1f3c] text-[#c9a060] border-[#0d1f3c] shadow-[2px_2px_0_#c9a060]'
+                            : 'bg-white/60 border-[#1a3560]/25 text-[#0d1f3c] hover:bg-white/90'}`}
             >
-              <span aria-hidden>{pill.icon}</span>
-              <span>{pill.label}</span>
+              <span className="text-2xl leading-none" aria-hidden>{pill.icon}</span>
+              <span className="font-mono text-[11px] leading-tight tracking-wide uppercase">{pill.label}</span>
+              <span className={`font-mono text-[10px] ${on ? 'opacity-80' : 'opacity-50'}`}>{pill.count}</span>
             </button>
           )
         })}

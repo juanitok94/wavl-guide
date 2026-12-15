@@ -1658,6 +1658,60 @@
     "lastVerified": "2026-03-15"
   },
   {
+    "city": "Asheville",
+    "state": "NC",
+    "zip": "28806",
+    "zone": "south",
+    "rating": null,
+    "reviewCount": null,
+    "passportStop": null,
+    "passportType": null,
+    "selloPersonality": null,
+    "hygge": false,
+    "stamp": null,
+    "offer": {
+      "active": false,
+      "type": "verbal",
+      "text": "",
+      "reward": ""
+    },
+    "nearbyPassportStops": [],
+    "placeId": null,
+    "status": "confirmed-open",
+    "lastVerified": "2026-12-15",
+    "id": "potential-new-boyfriend",
+    "name": "Potential New Boyfriend",
+    "address": "647 Haywood Rd",
+    "coordinates": [
+      -82.58955,
+      35.57875
+    ],
+    "layers": [
+      "bars",
+      "food"
+    ],
+    "hours": {
+      "mon": "5PM\u201311PM",
+      "tue": "5PM\u201311PM",
+      "wed": "5PM\u201311PM",
+      "thu": "5PM\u201311PM",
+      "fri": "5PM\u201311PM",
+      "sat": "2PM\u201311PM",
+      "sun": "2PM\u201311PM",
+      "note": "21+. Records on the hi-fi, DJ nights and bring-your-own-vinyl nights."
+    },
+    "selloColor": "#2A6090",
+    "story": {
+      "headline": "A listening room for dessert, wine and records.",
+      "body": "Potential New Boyfriend is a small dessert and wine bar built around the record player. House-made ice cream, desserts and small plates on a menu that changes with the season, natural wine, vermouth and dessert wine, non-alcoholic drinks and now coffee. DJs spin vinyl on a vintage hi-fi. Eater named it one of the best new restaurants of 2025.",
+      "insiderTip": "Come for dessert and a glass after dinner somewhere else on the road. Check the events for bring-your-own-vinyl nights.",
+      "parkingNote": "Street parking."
+    },
+    "multiLayer": true,
+    "instagram": "potentialnewbf",
+    "website": "www.potentialnewbf.com"
+  },
+  {
     "id": "bad-manners-coffee",
     "name": "Bad Manners Coffee",
     "address": "697 Haywood Rd",
@@ -1776,6 +1830,59 @@
     "placeId": "ChIJddqK4C2NWYgR7QDvZlCI7NA",
     "status": "confirmed-open",
     "lastVerified": "2026-03-15"
+  },
+  {
+    "city": "Asheville",
+    "state": "NC",
+    "zip": "28806",
+    "zone": "south",
+    "rating": null,
+    "reviewCount": null,
+    "passportStop": null,
+    "passportType": null,
+    "selloPersonality": null,
+    "hygge": false,
+    "stamp": null,
+    "offer": {
+      "active": false,
+      "type": "verbal",
+      "text": "",
+      "reward": ""
+    },
+    "nearbyPassportStops": [],
+    "placeId": null,
+    "status": "confirmed-open",
+    "lastVerified": "2026-12-15",
+    "id": "neng-jrs",
+    "name": "Neng Jr's",
+    "address": "701 Haywood Rd, Ste 102",
+    "coordinates": [
+      -82.59175,
+      35.57785
+    ],
+    "layers": [
+      "food"
+    ],
+    "hours": {
+      "mon": "closed",
+      "tue": "closed",
+      "wed": "5PM\u201310PM",
+      "thu": "5PM\u201310PM",
+      "fri": "5PM\u201310PM",
+      "sat": "5PM\u201310PM",
+      "sun": "closed",
+      "note": "Reservations open 14 days out at 10AM, parties of 1 to 4. Call for walk-ins."
+    },
+    "selloColor": "#7d5f24",
+    "story": {
+      "headline": "A tiny Filipino restaurant hidden at the back of the building.",
+      "body": "Neng Jr's serves Filipino food family style in a room of about 20 seats, with a bar that looks straight into the kitchen. The menu changes, but people come back for the adobo oysters, the lumpia and the queso ice cream. It opened in 2022 and has landed on national best restaurant lists.",
+      "insiderTip": "The door is in the back alley, not on Haywood Road. Book a bar seat to watch the kitchen.",
+      "parkingNote": "Paid lots across Haywood Rd next to Grace Baptist Church, or across Dunwell Ave behind the Isis building. Please use those before Jarrett St."
+    },
+    "multiLayer": false,
+    "instagram": "nengjrs",
+    "website": "www.nengjrs.com"
   },
   {
     "id": "dobra-tea-house",
