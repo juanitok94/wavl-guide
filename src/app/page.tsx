@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import SiteNav from '@/components/SiteNav'
 import RoadGuide from '@/components/RoadGuide'
+import HopFeature from '@/components/HopFeature'
+import bestOfData from '@/data/bestOf.json'
 import shopsData from '@/data/shops.json'
 
 const shops = shopsData as any[]
@@ -75,8 +77,15 @@ export default function Home() {
         </Link>
       </div>
 
+      {/* FEATURED: The Hop */}
+      <HopFeature />
+
       {/* THE BEST OF HAYWOOD: every place, filter by kind, ranked by followers */}
       <RoadGuide />
+
+      <p className="font-mono text-[10px] tracking-widest text-[#1a3560] opacity-50 uppercase text-center pb-6">
+        Haywood Road · {bestOfData.ids.length} places · East end to west end
+      </p>
 
       {/* THE PASSPORT WALK */}
       <div className="max-w-2xl mx-auto px-6 pb-6 pt-4">
