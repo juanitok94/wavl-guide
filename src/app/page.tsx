@@ -3,6 +3,14 @@ import RoadGuide from '@/components/RoadGuide'
 import HopFeature from '@/components/HopFeature'
 import bestOfData from '@/data/bestOf.json'
 import shopsData from '@/data/shops.json'
+import HeroRoad from '@/components/HeroRoad'
+import HeroScroll from '@/components/HeroScroll'
+import { heroCssVars } from '@/components/heroConfig'
+import fs from 'node:fs'
+import path from 'node:path'
+
+// Drop a licensed Haywood Road photo at public/images/hero-haywood.jpg and the hero uses it in place of the drawn road.
+const heroPhoto = fs.existsSync(path.join(process.cwd(), 'public', 'images', 'hero-haywood.jpg'))
 
 const shops = shopsData as any[]
 
@@ -16,26 +24,45 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#f5f0e8] text-[#0d1f3c]">
 
-      {/* HEADER */}
-      <header className="bg-[#0d1f3c] border-b-4 border-[#c9a060]">
-      <div className="px-6 pb-10 pt-4 text-center">
-        <p className="text-[#c9a060] text-xs tracking-[0.3em] uppercase mb-2 font-mono">
-           West Asheville, NC
-        </p>
-        <h1 className="font-serif text-5xl font-black text-[#f5f0e8] leading-none">
-          Haywood Road
-        </h1>
-        <h2 className="font-serif text-4xl italic text-[#c9a060] leading-none mt-1">
-          Ledger
-        </h2>
-        <p className="text-[#c9a060] text-sm italic mt-3 opacity-70">
-          The best of West Asheville, one road
-        </p>
-        <div className="flex items-center justify-center gap-3 mt-4 text-[#c9a060] opacity-50 text-sm">
-          <span>✦</span><span>✦</span><span>✦</span>
+      {/* HERO: the scroll parallax from the Billy Reid guide. The headline splits apart, the copy fades
+          and the road drifts while the frame is pinned. Static with reduced motion or no JS. */}
+      <header className="hh-hero bg-[#0d1f3c] border-b-4 border-[#c9a060]" style={heroCssVars as React.CSSProperties}>
+        <div className="hh-hero-frame">
+          <div className="px-6 pb-6 pt-6 text-center">
+            <p className="hh-hero-kicker text-[#c9a060] text-xs tracking-[0.3em] uppercase mb-3 font-mono">
+              West Asheville, NC
+            </p>
+            <h1 aria-label="Haywood Road" className="hh-hero-h1 font-serif font-black text-[#f5f0e8]">
+              <span aria-hidden="true" className="hh-hero-a">Haywood</span>
+              <span aria-hidden="true" className="hh-hero-b italic text-[#c9a060]">Road</span>
+            </h1>
+            <div className="hh-hero-copy">
+              <p className="text-[#e8c98a] text-base italic mt-4">
+                The best of West Asheville, one road
+              </p>
+              <div className="flex items-center justify-center gap-3 mt-3 text-[#c9a060] opacity-50 text-sm" aria-hidden="true">
+                <span>✦</span><span>✦</span><span>✦</span>
+              </div>
+            </div>
+          </div>
+          <div className="hh-hero-media" aria-hidden="true">
+            <div className="hh-hero-drift">
+              {heroPhoto ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src="/images/hero-haywood.jpg" alt="" />
+              ) : (
+                <HeroRoad />
+              )}
+            </div>
+            <span className="hh-scroll-cue">
+              <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </div>
         </div>
-      </div>
       </header>
+      <HeroScroll />
 
       {/* INTRO */}
       <div className="max-w-2xl mx-auto px-6 py-10">

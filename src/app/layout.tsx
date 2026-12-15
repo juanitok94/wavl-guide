@@ -35,7 +35,15 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Turns the hero parallax on before first paint, unless the visitor prefers reduced motion. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('hh-anim')",
+          }}
+        />
+      </head>
       <body className={`${playfair.variable} ${crimson.variable} ${ibmMono.variable}`}>
         <SiteNav />
         {children}

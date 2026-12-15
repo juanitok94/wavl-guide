@@ -25,3 +25,111 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
+/* ── Hero parallax, ported from the Billy Reid road trip site ─────────────────────────────────────────
+   The hero frame fills the screen below the sticky nav. Static by default (no JS, reduced motion, print).
+   With html.hh-anim on a screen, the frame sticks for a runway (heroConfig.ts): the headline holds, then
+   "Haywood" eases up-left and "Road" down-right, the copy fades, and the picture layer drifts down.
+   Transform and opacity only. */
+:root { --nav-h: 61px; }
+.hh-hero {
+  --hh-dx: 8vw;
+  --hh-dy: 0.12em;
+  --hh-drift: 15svh;
+  position: relative;
+  overflow-x: clip;
+}
+@media (min-width: 768px) { .hh-hero { --hh-dx: 10vw; } }
+.hh-hero-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--nav-h));
+}
+.hh-hero-h1 {
+  font-size: clamp(3rem, min(17vw, 15svh), 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.hh-hero-a, .hh-hero-b { display: block; width: fit-content; margin-inline: auto; }
+.hh-hero-media {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 36svh;
+  overflow: hidden;
+  background: #0d1f3c;
+}
+.hh-hero-drift {
+  position: absolute;
+  top: calc(var(--hh-drift) * -1);
+  right: 0; bottom: 0; left: 0;
+}
+.hh-hero-drift img { width: 100%; height: 100%; object-fit: cover; }
+.hh-scroll-cue {
+  display: none;
+  position: absolute;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.5rem;
+  border-radius: 999px;
+  background: rgba(13, 31, 60, 0.7);
+  color: #e8c98a;
+  line-height: 0;
+  pointer-events: none;
+}
+@media print {
+  .hh-hero-frame { min-height: 0; }
+  .hh-hero-media { display: none; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.hh-anim .hh-hero { height: calc(100svh - var(--nav-h) + var(--hh-runway)); }
+  html.hh-anim .hh-hero-frame { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); }
+  html.hh-anim .hh-hero-drift { will-change: transform; }
+
+  @supports (animation-timeline: scroll()) {
+    html.hh-anim .hh-hero-a, html.hh-anim .hh-hero-b, html.hh-anim .hh-hero-drift,
+    html.hh-anim .hh-hero-h1, html.hh-anim .hh-hero-kicker, html.hh-anim .hh-hero-copy {
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+    }
+    html.hh-anim .hh-hero-a, html.hh-anim .hh-hero-b {
+      animation-timing-function: ease-out;
+      animation-range: calc(var(--hh-runway) * var(--hh-hold)) calc(var(--hh-runway) * var(--hh-split-end));
+    }
+    html.hh-anim .hh-hero-a { animation-name: hh-split-a; }
+    html.hh-anim .hh-hero-b { animation-name: hh-split-b; }
+    html.hh-anim .hh-hero-h1, html.hh-anim .hh-hero-kicker, html.hh-anim .hh-hero-copy {
+      animation-name: hh-fade-out;
+      animation-timing-function: linear;
+    }
+    html.hh-anim .hh-hero-kicker, html.hh-anim .hh-hero-copy {
+      animation-range: calc(var(--hh-runway) * var(--hh-copy-start)) calc(var(--hh-runway) * var(--hh-fade-end));
+    }
+    html.hh-anim .hh-hero-h1 {
+      animation-range: calc(var(--hh-runway) * var(--hh-head-start)) calc(var(--hh-runway) * var(--hh-fade-end));
+    }
+    html.hh-anim .hh-hero-drift {
+      animation-name: hh-drift;
+      animation-timing-function: linear;
+      animation-range: 0 var(--hh-runway);
+    }
+  }
+
+  /* Fallback driven by HeroScroll.tsx through --p, --c, --h and --r */
+  @supports not (animation-timeline: scroll()) {
+    html.hh-anim .hh-hero-a { translate: calc(var(--hh-dx) * -1 * var(--p, 0)) calc(var(--hh-dy) * -1 * var(--p, 0)); }
+    html.hh-anim .hh-hero-b { translate: calc(var(--hh-dx) * var(--p, 0)) calc(var(--hh-dy) * var(--p, 0)); }
+    html.hh-anim .hh-hero-kicker, html.hh-anim .hh-hero-copy { opacity: var(--c, 1); }
+    html.hh-anim .hh-hero-h1 { opacity: var(--h, 1); }
+    html.hh-anim .hh-hero-drift { transform: translateY(calc(var(--hh-drift) * var(--r, 0))); }
+  }
+
+  html.hh-anim .hh-scroll-cue { display: block; transition: opacity 150ms ease-out; }
+  html.hh-anim .hh-scroll-cue svg { animation: hh-cue-nudge 700ms ease-out 1 both; }
+  html.hh-anim .hh-hero.hh-cue-gone .hh-scroll-cue { opacity: 0; }
+}
+@keyframes hh-split-a { from { translate: 0 0; } to { translate: calc(var(--hh-dx) * -1) calc(var(--hh-dy) * -1); } }
+@keyframes hh-split-b { from { translate: 0 0; } to { translate: var(--hh-dx) var(--hh-dy); } }
+@keyframes hh-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes hh-drift { from { transform: none; } to { transform: translateY(var(--hh-drift)); } }
+@keyframes hh-cue-nudge { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
