@@ -1,13 +1,13 @@
 'use client'
 
-// Top bar for every page, borrowed from the Switchyards passport: a Home link on the left and a
-// menu button on the right, both 44px tap targets. The menu panel lists every page, with the
+// Sticky top bar for every page, borrowed from the Switchyards passport: a big Back button on the
+// left (the wordmark on the homepage) and a menu button on the right, both 48px tap targets. The menu panel lists every page, with the
 // stamp count beside "My Passport". It closes on a link tap, the X, a tap outside, or Escape;
 // focus moves into the panel on open and back to the button on close.
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import shopsData from '@/data/shops.json'
 import { getStamps, STAMPS_CHANGED } from '@/lib/stamps'
 
@@ -40,35 +40,52 @@ function useCoreCount() {
   return useSyncExternalStore(subscribe, coreCount, () => 0)
 }
 
-export default function SiteNav({ showHome = true }: { showHome?: boolean }) {
+// Counts route changes inside the app, so Back knows whether there is a page of ours to return to.
+// The nav lives in the root layout, so it stays mounted while the visitor moves between pages.
+let inAppNavs = 0
+
+export default function SiteNav() {
+  const pathname = usePathname()
+  const isHome = pathname === '/'
+  const firstPath = useRef(pathname)
+  useEffect(() => {
+    if (pathname !== firstPath.current) inAppNavs += 1
+  }, [pathname])
+
   return (
-    <nav
-      aria-label="Main"
-      className={`flex items-center gap-3 border-b border-[#c9a060]/20 px-3 ${
-        showHome ? 'justify-between' : 'justify-end'
-      }`}
+    <div className="sticky top-0 z-50 border-b border-[#c9a060]/40 bg-[#0d1f3c] shadow-[0_2px_8px_rgba(13,31,60,0.25)]">
+      <nav aria-label="Main" className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-3 py-1.5">
+        {isHome ? (
+          <Link href="/" className="flex min-h-12 items-center font-serif text-lg font-black text-[#f5f0e8]">
+            Haywood Road <span className="ml-1.5 italic font-normal text-[#c9a060]">Ledger</span>
+          </Link>
+        ) : (
+          <BackButton />
+        )}
+        <SiteMenu />
+      </nav>
+    </div>
+  )
+}
+
+// Big, plainly labelled Back. Goes to the previous page in the app, or home if the visitor
+// landed here from outside (a shared link, a QR code).
+function BackButton() {
+  const router = useRouter()
+  return (
+    <button
+      type="button"
+      onClick={() => (inAppNavs > 0 ? router.back() : router.push('/'))}
+      className="flex min-h-12 items-center gap-2 rounded-full border-2 border-[#c9a060] px-4
+                 font-mono text-sm uppercase tracking-widest text-[#f5f0e8] transition-colors
+                 hover:bg-[#c9a060] hover:text-[#0d1f3c] active:bg-[#c9a060] active:text-[#0d1f3c]"
     >
-      {showHome && (
-        <Link
-          href="/"
-          className="flex min-h-12 min-w-12 flex-col items-center justify-center gap-0.5 py-1
-                     font-mono text-[#f5f0e8] transition-colors hover:text-[#c9a060] active:text-[#c9a060]"
-        >
-          <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
-            <path
-              d="M3.5 11.2 12 4l8.5 7.2M6 9.5V20h4.5v-5.5h3V20H18V9.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <span className="text-[11px] uppercase leading-none tracking-widest">Home</span>
-        </Link>
-      )}
-      <SiteMenu />
-    </nav>
+      <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2"
+              strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      Back
+    </button>
   )
 }
 

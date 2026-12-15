@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import SiteNav from '@/components/SiteNav'
 import RoadGuide from '@/components/RoadGuide'
 import HopFeature from '@/components/HopFeature'
 import bestOfData from '@/data/bestOf.json'
@@ -19,7 +18,6 @@ export default function Home() {
 
       {/* HEADER */}
       <header className="bg-[#0d1f3c] border-b-4 border-[#c9a060]">
-      <SiteNav showHome={false} />
       <div className="px-6 pb-10 pt-4 text-center">
         <p className="text-[#c9a060] text-xs tracking-[0.3em] uppercase mb-2 font-mono">
            West Asheville, NC

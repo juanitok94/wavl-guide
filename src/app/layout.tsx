@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SiteNav from '@/components/SiteNav'
 import { Playfair_Display, Crimson_Pro, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
 
@@ -36,6 +37,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${playfair.variable} ${crimson.variable} ${ibmMono.variable}`}>
+        <SiteNav />
         {children}
       </body>
     </html>

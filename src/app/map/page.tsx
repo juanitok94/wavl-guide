@@ -3,7 +3,6 @@
 
 import { useState, useEffect, useMemo, useRef } from 'react'
 import Link from 'next/link'
-import SiteNav from '@/components/SiteNav'
 import { shortNameOf } from '@/lib/names'
 import { spreadLabels } from '@/lib/mapLabels'
 import shopsData from '@/data/shops.json'
@@ -112,7 +111,6 @@ export default function MapPage() {
 
       {/* HEADER */}
       <header className="bg-[#0d1f3c] border-b-4 border-[#c9a060]">
-        <SiteNav />
         <div className="px-6 pb-6 pt-4 text-center">
           <h1 className="font-serif text-3xl font-black text-[#f5f0e8]">
             The Map

@@ -42,7 +42,7 @@ export default function RoadGuide() {
   const anyCounts = places.some(p => p.followers !== null)
 
   return (
-    <div className="max-w-2xl mx-auto px-6 pb-6">
+    <div id="best" className="max-w-2xl mx-auto px-6 pb-6 scroll-mt-20">
       <div className="flex items-center gap-3 mb-2">
         <h3 className="font-serif text-2xl font-bold text-[#0d1f3c]">The Best of Haywood</h3>
         <div className="flex-1 border-t border-dashed border-[#1a3560] opacity-30" />

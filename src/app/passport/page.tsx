@@ -3,7 +3,6 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import SiteNav from '@/components/SiteNav'
 import Stamp from '@/components/Stamp'
 import shopsData from '@/data/shops.json'
 import badgesData from '@/data/badges.json'
@@ -81,7 +80,6 @@ export default function PassportPage() {
 
       {/* HEADER */}
       <header className="bg-[#0d1f3c] border-b-4 border-[#c9a060]">
-      <SiteNav />
       <div className="px-6 pb-8 pt-5 text-center">
         <h1 className="font-serif text-3xl font-black text-[#f5f0e8]">
           Your Passport

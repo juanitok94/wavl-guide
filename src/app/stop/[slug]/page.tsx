@@ -5,17 +5,23 @@ import { useState, useEffect, use } from 'react'
 import Link from 'next/link'
 import shopsData from '@/data/shops.json'
 import layersData from '@/data/layers.json'
+import bestOfData from '@/data/bestOf.json'
 import triviaData from '@/data/trivia.json'
 import { getStamps, addStamp, type StampRecord } from '@/lib/stamps'
 import { usePhone } from '@/lib/usePhone'
 import { getProgress } from '@/lib/passportApi'
 import PhoneModal from '@/components/PhoneModal'
-import SiteNav from '@/components/SiteNav'
 import Stamp from '@/components/Stamp'
 
 const shops = shopsData as any[]
 const trivia = triviaData as any[]
 const layers = layersData as any[]
+
+// The guide's places in road order, east end first, for Previous / Next on guide pages.
+const bestIds = new Set((bestOfData as { ids: string[] }).ids)
+const guideOrder = shops
+  .filter(s => bestIds.has(s.id))
+  .sort((a, b) => b.coordinates[0] - a.coordinates[0])
 
 const coreStops = shops
   .filter(s => s.passportType === 'core')
@@ -83,6 +89,9 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
   const coreIndex = coreStops.findIndex(s => s.id === slug)
   const prevStop = coreIndex > 0 ? coreStops[coreIndex - 1] : null
   const nextStop = coreIndex < coreStops.length - 1 ? coreStops[coreIndex + 1] : null
+  const guideIndex = guideOrder.findIndex(s => s.id === slug)
+  const prevPlace = guideIndex > 0 ? guideOrder[guideIndex - 1] : null
+  const nextPlace = guideIndex >= 0 && guideIndex < guideOrder.length - 1 ? guideOrder[guideIndex + 1] : null
 
   function handleStamp() {
     if (stamped) return
@@ -114,9 +123,6 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
 
       {/* HEADER — colored by sello */}
       <header className="border-b-4 border-[#c9a060]">
-      <div className="bg-[#0d1f3c]">
-        <SiteNav />
-      </div>
       <div
         className="px-6 pb-14 pt-8 text-center"
         style={{ backgroundColor: shop.selloColor }}
@@ -405,6 +411,46 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
         >
           Share This Stop
         </button>
+
+        {/* KEEP WALKING: neighbours on the road for guide places */}
+        {!isCore && guideIndex >= 0 && (
+          <div className="mt-10">
+            <p className="font-mono text-[10px] tracking-widest uppercase text-[#1a3560] opacity-60 mb-2">
+              Keep walking Haywood Road
+            </p>
+            <div className="flex gap-3">
+              {prevPlace ? (
+                <Link
+                  href={`/stop/${prevPlace.id}`}
+                  className="flex-1 min-h-[64px] p-3 bg-white/60 border border-[#1a3560]/25 rounded-sm
+                             hover:bg-white/90 transition-all"
+                >
+                  <p className="font-mono text-[10px] text-[#1a3560] opacity-60 uppercase">← East</p>
+                  <p className="font-serif text-sm font-bold text-[#0d1f3c] mt-0.5 truncate">{prevPlace.name}</p>
+                </Link>
+              ) : <div className="flex-1" />}
+              {nextPlace ? (
+                <Link
+                  href={`/stop/${nextPlace.id}`}
+                  className="flex-1 min-h-[64px] p-3 bg-white/60 border border-[#1a3560]/25 rounded-sm
+                             hover:bg-white/90 transition-all text-right"
+                >
+                  <p className="font-mono text-[10px] text-[#1a3560] opacity-60 uppercase">West →</p>
+                  <p className="font-serif text-sm font-bold text-[#0d1f3c] mt-0.5 truncate">{nextPlace.name}</p>
+                </Link>
+              ) : <div className="flex-1" />}
+            </div>
+          </div>
+        )}
+
+        <Link
+          href="/#best"
+          className="block w-full mt-6 py-4 bg-[#0d1f3c] text-[#f5f0e8] text-center font-mono text-sm
+                     tracking-widest uppercase rounded-sm shadow-[3px_3px_0_#c9a060]
+                     hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#c9a060] transition-all"
+        >
+          The Best of Haywood
+        </Link>
 
         {/* PREV / NEXT NAV */}
         {isCore && (
