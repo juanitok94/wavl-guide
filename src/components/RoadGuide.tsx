@@ -18,12 +18,15 @@ const places = rankedPlaces().filter(p => bestIds.has(p.shop.id))
 const countFor = (id: string) =>
   id === 'all' ? places.length : places.filter(p => p.shop.layers?.includes(id)).length
 
-const PILLS = [
+type Pill = { id: string; label: string; icon: string; count: number }
+const toPill = (l: any): Pill => ({ id: l.id, label: l.label, icon: l.icon, count: countFor(l.id) })
+
+// Primary: what people come to Haywood Road for. Secondary: shops and studios.
+const PRIMARY: Pill[] = [
   { id: 'all', label: 'Everything', icon: '✦', count: countFor('all') },
-  ...layers
-    .map(l => ({ id: l.id as string, label: l.label as string, icon: l.icon as string, count: countFor(l.id) }))
-    .filter(l => l.count > 0),
+  ...layers.filter(l => l.tier !== 'secondary').map(toPill).filter(p => p.count > 0),
 ]
+const SECONDARY: Pill[] = layers.filter(l => l.tier === 'secondary').map(toPill).filter(p => p.count > 0)
 
 const layerById = Object.fromEntries(layers.map(l => [l.id, l]))
 
@@ -51,8 +54,8 @@ export default function RoadGuide() {
       </p>
 
       {/* Category buttons: one tap shows every place of that kind */}
-      <div className="grid grid-cols-3 gap-2 mb-6" role="group" aria-label="Show places by kind">
-        {PILLS.map(pill => {
+      <div className="grid grid-cols-3 gap-2 mb-3" role="group" aria-label="Show places by kind">
+        {PRIMARY.map(pill => {
           const on = active === pill.id
           return (
             <button
@@ -73,6 +76,36 @@ export default function RoadGuide() {
           )
         })}
       </div>
+
+      {SECONDARY.length > 0 && (
+        <div className="mb-6">
+          <p className="font-mono text-[10px] tracking-widest uppercase text-[#1a3560] opacity-60 mb-2">
+            Shops and studios
+          </p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Show shops and studios">
+            {SECONDARY.map(pill => {
+              const on = active === pill.id
+              return (
+                <button
+                  key={pill.id}
+                  type="button"
+                  onClick={() => setActive(pill.id)}
+                  aria-pressed={on}
+                  className={`flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full text-xs font-mono border
+                              transition-all
+                              ${on
+                                ? 'bg-[#0d1f3c] text-[#c9a060] border-[#0d1f3c]'
+                                : 'bg-white/50 border-[#1a3560]/25 text-[#1a3560] hover:bg-white/80'}`}
+                >
+                  <span aria-hidden>{pill.icon}</span>
+                  <span>{pill.label}</span>
+                  <span className="opacity-50">{pill.count}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
 
       {top.length > 0 && (
         <>

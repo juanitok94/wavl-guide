@@ -42,9 +42,10 @@ export default function Home() {
         <p className="font-serif text-lg leading-relaxed text-[#0d1f3c]">
           Haywood Road has carried people west for over a century,
           first as the old turnpike toward Haywood County. Today it
-          holds breweries and bakeries, record shops and bookstores,
-          vintage racks, tattoo studios and ten coffee shops that each
-          feel like their own place.
+          holds some of the best food in the city, listening rooms and
+          late-night dessert, breweries and bottle shops, record stores,
+          vintage racks and ten coffee shops that each feel like their
+          own place.
         </p>
         <p className="font-serif text-lg leading-relaxed text-[#0d1f3c] mt-4">
           Browse the best of the road below. Then take the passport

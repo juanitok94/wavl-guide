@@ -446,6 +446,59 @@
     "lastVerified": "2026-03-15"
   },
   {
+    "city": "Asheville",
+    "state": "NC",
+    "zip": "28806",
+    "zone": "north",
+    "rating": null,
+    "reviewCount": null,
+    "passportStop": null,
+    "passportType": null,
+    "selloPersonality": null,
+    "hygge": false,
+    "stamp": null,
+    "offer": {
+      "active": false,
+      "type": "verbal",
+      "text": "",
+      "reward": ""
+    },
+    "nearbyPassportStops": [],
+    "multiLayer": false,
+    "placeId": null,
+    "status": "confirmed-open",
+    "lastVerified": "2026-12-15",
+    "id": "ayurprana-listening-room",
+    "name": "AyurPrana Listening Room",
+    "address": "312 Haywood Rd",
+    "coordinates": [
+      -82.5762,
+      35.5777
+    ],
+    "layers": [
+      "music"
+    ],
+    "selloColor": "#1a3560",
+    "hours": {
+      "mon": "See events",
+      "tue": "See events",
+      "wed": "See events",
+      "thu": "See events",
+      "fri": "See events",
+      "sat": "See events",
+      "sun": "See events",
+      "note": "Doors usually open an hour before the show. Alcohol-free and cashless."
+    },
+    "story": {
+      "headline": "A converted church built for listening.",
+      "body": "AyurPrana is an intimate listening room in a converted church, tuned for its natural acoustics. Touring artists play world, spiritual and acoustic music, with candlelight concerts, sound journeys and kirtan on the calendar. The room is alcohol-free, with local drinks like jun at the counter.",
+      "insiderTip": "Doors close 10 minutes after showtime for candlelight concerts, so come early.",
+      "parkingNote": "Free lot next door on Swannanoa Ave."
+    },
+    "instagram": "ayurpranalisteningroom",
+    "website": "ayurpranalisteningroom.com"
+  },
+  {
     "id": "battlecat-coffee-bar",
     "name": "BattleCat Coffee Bar",
     "address": "373 Haywood Rd",
@@ -1071,7 +1124,8 @@
       35.5781863
     ],
     "layers": [
-      "coffee"
+      "coffee",
+      "music"
     ],
     "zone": "north",
     "rating": 4.9,
@@ -1112,7 +1166,7 @@
       "asheville-kava-coffee",
       "deep-time-coffee"
     ],
-    "multiLayer": false,
+    "multiLayer": true,
     "instagram": "haywoodfamous",
     "website": "haywoodfamous.com",
     "placeId": "ChIJWZA8YICNWYgRP6jtlCK-9xs",
@@ -1132,7 +1186,8 @@
       35.5783412
     ],
     "layers": [
-      "bars"
+      "bars",
+      "music"
     ],
     "zone": "north",
     "rating": 4.6,
@@ -1166,7 +1221,7 @@
       "reward": ""
     },
     "nearbyPassportStops": [],
-    "multiLayer": false,
+    "multiLayer": true,
     "instagram": "oneworldbrewing",
     "website": null,
     "placeId": "ChIJxQcAS5WMWYgR6-TX6KyC5Zc",
@@ -1456,7 +1511,8 @@
       35.5785231
     ],
     "layers": [
-      "bars"
+      "bars",
+      "provisions"
     ],
     "zone": "south",
     "rating": 4.9,
@@ -1490,7 +1546,7 @@
       "reward": ""
     },
     "nearbyPassportStops": [],
-    "multiLayer": false,
+    "multiLayer": true,
     "instagram": "local604",
     "website": null,
     "placeId": "ChIJZfKts5SMWYgRsrrB_ZUFK10",
@@ -1794,7 +1850,9 @@
     ],
     "layers": [
       "bars",
-      "food"
+      "food",
+      "dessert",
+      "music"
     ],
     "hours": {
       "mon": "5PM\u201311PM",
@@ -1991,6 +2049,59 @@
     "website": "www.nengjrs.com"
   },
   {
+    "city": "Asheville",
+    "state": "NC",
+    "zip": "28806",
+    "zone": "south",
+    "rating": null,
+    "reviewCount": null,
+    "passportStop": null,
+    "passportType": null,
+    "selloPersonality": null,
+    "hygge": false,
+    "stamp": null,
+    "offer": {
+      "active": false,
+      "type": "verbal",
+      "text": "",
+      "reward": ""
+    },
+    "nearbyPassportStops": [],
+    "multiLayer": false,
+    "placeId": null,
+    "status": "confirmed-open",
+    "lastVerified": "2026-12-15",
+    "id": "blank-space",
+    "name": "Blank Space",
+    "address": "701 Haywood Rd",
+    "coordinates": [
+      -82.5917,
+      35.578
+    ],
+    "layers": [
+      "music"
+    ],
+    "selloColor": "#0d1f3c",
+    "hours": {
+      "mon": "See events",
+      "tue": "See events",
+      "wed": "See events",
+      "thu": "See events",
+      "fri": "See events",
+      "sat": "See events",
+      "sun": "See events",
+      "note": "Event space and private offices. Public events include the Blank Space Sessions live music series."
+    },
+    "story": {
+      "headline": "Event room, stage and private offices under one roof.",
+      "body": "Blank Space is a curated event space with private offices. The main floor holds about 80 people for workshops, gatherings and shows, with a private bar and a stage. The Blank Space Sessions bring live music on a sliding scale, alongside meditation and sound nights.",
+      "insiderTip": "Watch for the Blank Space Sessions, a live music series with sliding-scale tickets.",
+      "parkingNote": "Paid lots across Haywood Rd and across Dunwell Ave."
+    },
+    "instagram": "blankspaceavl",
+    "website": "blankspace.co"
+  },
+  {
     "id": "dobra-tea-house",
     "name": "Dobra Tea",
     "address": "707 Haywood Rd",
@@ -2075,7 +2186,8 @@
       35.5777285
     ],
     "layers": [
-      "food"
+      "food",
+      "dessert"
     ],
     "zone": "south",
     "rating": null,
@@ -2116,7 +2228,7 @@
       "dobra-tea-house",
       "bad-manners-coffee"
     ],
-    "multiLayer": false,
+    "multiLayer": true,
     "instagram": "hopicecreamnc",
     "website": "hopicecreamnc.com",
     "placeId": null,
@@ -2139,7 +2251,8 @@
       35.5778066
     ],
     "layers": [
-      "bars"
+      "bars",
+      "provisions"
     ],
     "zone": "south",
     "rating": 4.8,
@@ -2173,7 +2286,7 @@
       "reward": ""
     },
     "nearbyPassportStops": [],
-    "multiLayer": false,
+    "multiLayer": true,
     "instagram": "bebopbottleshop",
     "website": null,
     "placeId": "ChIJl3gkeQCNWYgRqWPMIHukNyU",
@@ -2343,6 +2456,59 @@
     "placeId": "ChIJIWcpWO2MWYgRt40Kbd25lpc",
     "status": "confirmed-open",
     "lastVerified": "2026-03-15"
+  },
+  {
+    "city": "Asheville",
+    "state": "NC",
+    "zip": "28806",
+    "zone": "south",
+    "rating": null,
+    "reviewCount": null,
+    "passportStop": null,
+    "passportType": null,
+    "selloPersonality": null,
+    "hygge": false,
+    "stamp": null,
+    "offer": {
+      "active": false,
+      "type": "verbal",
+      "text": "",
+      "reward": ""
+    },
+    "nearbyPassportStops": [],
+    "multiLayer": false,
+    "placeId": null,
+    "status": "confirmed-open",
+    "lastVerified": "2026-12-15",
+    "id": "west-village-market",
+    "name": "West Village Market",
+    "address": "771 Haywood Rd",
+    "coordinates": [
+      -82.5941,
+      35.5785
+    ],
+    "layers": [
+      "provisions"
+    ],
+    "selloColor": "#7d5f24",
+    "hours": {
+      "mon": "9AM\u20137PM",
+      "tue": "9AM\u20137PM",
+      "wed": "9AM\u20137PM",
+      "thu": "9AM\u20137PM",
+      "fri": "9AM\u20137PM",
+      "sat": "9AM\u20137PM",
+      "sun": "9AM\u20137PM",
+      "note": "Natural foods market with a grab-and-go deli."
+    },
+    "story": {
+      "headline": "The neighborhood's natural foods market.",
+      "body": "West Village Market stocks organic produce, bulk goods and close to 400 local products from farms and makers, plus beer, wine and a grab-and-go deli with vegan, vegetarian and gluten-free options.",
+      "insiderTip": "Pick up a deli lunch and eat it on the walk west.",
+      "parkingNote": "Small lot and street parking."
+    },
+    "instagram": null,
+    "website": "www.westvillagemarket.com"
   },
   {
     "id": "westville-pub",
@@ -2955,7 +3121,7 @@
       "reward": ""
     },
     "nearbyPassportStops": [],
-    "multiLayer": false,
+    "multiLayer": true,
     "placeId": null,
     "status": "confirmed-open",
     "lastVerified": "2026-12-15",
@@ -2967,7 +3133,8 @@
       35.582
     ],
     "layers": [
-      "bars"
+      "bars",
+      "music"
     ],
     "selloColor": "#2A6090",
     "hours": {
