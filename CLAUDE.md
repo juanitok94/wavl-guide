@@ -133,6 +133,8 @@ Key fields on each shop object:
 | `coordinates` | `[lon, lat]` | longitude first (not lat/lon) |
 | `selloColor` | hex | per-shop accent color for stamp circles and headers |
 | `layers` | string[] | e.g. `["coffee"]` — used for map filter visibility |
+| `bestOf` | boolean | true = shown in The Best of Haywood guide on the home page |
+| `instagramFollowers` | number \| null | John supplies these; null until known. Ranks the guide (10K+ = Most followed) |
 | `hygge` | boolean | Hygge Five membership — do not modify without confirmation |
 | `hours` | `{ mon–sun: string, note?: string }` | `"Closed"` for closed days |
 | `stamp` | `{ welcomeLine, subLine }` | Shown after stamping on stop page |

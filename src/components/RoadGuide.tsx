@@ -5,14 +5,12 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import layersData from '@/data/layers.json'
-import bestOfData from '@/data/bestOf.json'
 import { rankedPlaces, formatFollowers, FOLLOWER_CUTOFF, type RankedPlace } from '@/lib/ranking'
 
 const layers = layersData as any[]
 // The guide is a hand-picked sampling, not every business on the road.
-// Edit src/data/bestOf.json to change who makes the cut.
-const bestIds = new Set((bestOfData as { ids: string[] }).ids)
-const places = rankedPlaces().filter(p => bestIds.has(p.shop.id))
+// Set bestOf to true or false on a place in src/data/shops.json to change who makes the cut.
+const places = rankedPlaces().filter(p => p.shop.bestOf === true)
 
 // Only offer filters that have at least one place behind them.
 const countFor = (id: string) =>

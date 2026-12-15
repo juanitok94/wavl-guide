@@ -2,6 +2,8 @@
   {
     "id": "cooperative-coffee-roasters",
     "name": "Cooperative Coffee Roasters",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "210 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -84,6 +86,8 @@
     "lastVerified": "2026-12-15",
     "id": "taco-billy",
     "name": "Taco Billy",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "201 Haywood Rd",
     "coordinates": [
       -82.574,
@@ -115,6 +119,8 @@
   {
     "id": "short-street-cakes",
     "name": "Short Street Cakes",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "225 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -168,6 +174,8 @@
   {
     "id": "archetype-brewing",
     "name": "Archetype Brewing",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "265 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -221,6 +229,8 @@
   {
     "id": "smokey-bear-hemp",
     "name": "Smokey Bear Hemp Co.",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "278 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -274,6 +284,8 @@
   {
     "id": "gan-shan-west",
     "name": "Gan Shan West",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "285 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -327,6 +339,8 @@
   {
     "id": "heron-mark-tattoo",
     "name": "Heron Mark Tattoo",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "290 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -380,6 +394,8 @@
   {
     "id": "owl-bakery",
     "name": "OWL Bakery",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "295 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -470,6 +486,8 @@
     "lastVerified": "2026-12-15",
     "id": "ayurprana-listening-room",
     "name": "AyurPrana Listening Room",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "312 Haywood Rd",
     "coordinates": [
       -82.5762,
@@ -501,6 +519,8 @@
   {
     "id": "battlecat-coffee-bar",
     "name": "BattleCat Coffee Bar",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "373 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -561,6 +581,8 @@
   {
     "id": "cellarest-beer-project",
     "name": "Cellarest Beer Project",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "395 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -614,6 +636,8 @@
   {
     "id": "walk",
     "name": "W.A.L.K.",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "401 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -668,6 +692,8 @@
   {
     "id": "harvest-records",
     "name": "Harvest Records",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "415 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -721,6 +747,8 @@
   {
     "id": "flora-forage",
     "name": "Flora & Forage",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "428 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -790,6 +818,8 @@
   {
     "id": "bagatelle-books",
     "name": "Bagatelle Books",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "428 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -843,6 +873,8 @@
   {
     "id": "early-girl-eatery",
     "name": "Early Girl Eatery",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "444 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -896,6 +928,8 @@
   {
     "id": "emote",
     "name": "EMOTE",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "444 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -949,6 +983,8 @@
   {
     "id": "asheville-kava-coffee",
     "name": "Asheville Kava X Coffee",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "487 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1009,6 +1045,8 @@
   {
     "id": "the-whale",
     "name": "The Whale \u2014 A Craft Beer Collective",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "507 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1062,6 +1100,8 @@
   {
     "id": "haywood-common",
     "name": "Haywood Common",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "507 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1115,6 +1155,8 @@
   {
     "id": "haywood-famous",
     "name": "Haywood Famous",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "508 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1177,6 +1219,8 @@
   {
     "id": "one-world-brewing",
     "name": "One World Brewing West",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "520 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1231,6 +1275,8 @@
   {
     "id": "woodland-tattoo",
     "name": "Woodland Tattoo & Talismans",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1284,6 +1330,8 @@
   {
     "id": "seven-swords-tattoo",
     "name": "Seven Swords Tattoo Company",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1337,6 +1385,8 @@
   {
     "id": "hail-mary",
     "name": "Hail Mary",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "575 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1390,6 +1440,8 @@
   {
     "id": "chlorophyll",
     "name": "Chlorophyll",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "585 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1443,6 +1495,8 @@
   {
     "id": "deep-time-coffee",
     "name": "Deep Time Coffee",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "587 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1502,6 +1556,8 @@
   {
     "id": "local-604-bottle-shop",
     "name": "Local 604 Bottle Shop",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "604 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1556,6 +1612,8 @@
   {
     "id": "girl-and-goblin",
     "name": "Girl & Goblin",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "610 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1631,6 +1689,8 @@
     "lastVerified": "2026-12-15",
     "id": "sunny-point-cafe",
     "name": "Sunny Point Caf\u00e9",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "626 Haywood Rd",
     "coordinates": [
       -82.5893,
@@ -1662,6 +1722,8 @@
   {
     "id": "oyster-house-brewing",
     "name": "Oyster House Brewing Company",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "625 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1716,6 +1778,8 @@
   {
     "id": "west-avl-street-market",
     "name": "West AVL Street Market",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "662 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1769,6 +1833,8 @@
   {
     "id": "twice-round-vintage",
     "name": "Twice Round Vintage",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "667 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1843,6 +1909,8 @@
     "lastVerified": "2026-12-15",
     "id": "potential-new-boyfriend",
     "name": "Potential New Boyfriend",
+    "bestOf": true,
+    "instagramFollowers": 12000,
     "address": "647 Haywood Rd",
     "coordinates": [
       -82.58955,
@@ -1878,6 +1946,8 @@
   {
     "id": "bad-manners-coffee",
     "name": "Bad Manners Coffee",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "697 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -1945,6 +2015,8 @@
   {
     "id": "revolve",
     "name": "rEvolve Buy+Sell+Trade",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "697 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2019,6 +2091,8 @@
     "lastVerified": "2026-12-15",
     "id": "neng-jrs",
     "name": "Neng Jr's",
+    "bestOf": true,
+    "instagramFollowers": 25500,
     "address": "701 Haywood Rd, Ste 102",
     "coordinates": [
       -82.59175,
@@ -2073,6 +2147,8 @@
     "lastVerified": "2026-12-15",
     "id": "blank-space",
     "name": "Blank Space",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "701 Haywood Rd",
     "coordinates": [
       -82.5917,
@@ -2104,6 +2180,8 @@
   {
     "id": "dobra-tea-house",
     "name": "Dobra Tea",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "707 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2176,6 +2254,8 @@
   {
     "id": "the-hop-west",
     "name": "The Hop West",
+    "bestOf": true,
+    "instagramFollowers": null,
     "shortName": "The Hop",
     "address": "721 Haywood Rd",
     "city": "Asheville",
@@ -2242,6 +2322,8 @@
   {
     "id": "bebop-bottle-shop",
     "name": "Bebop Bottle Shop",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "723 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2296,6 +2378,8 @@
   {
     "id": "reciprocity",
     "name": "Reciprocity",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "732 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2349,6 +2433,8 @@
   {
     "id": "west-end-bakery",
     "name": "The West End Bakery",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "757 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2407,6 +2493,8 @@
   {
     "id": "the-brew-pump",
     "name": "The Brew Pump",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "760 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2482,6 +2570,8 @@
     "lastVerified": "2026-12-15",
     "id": "west-village-market",
     "name": "West Village Market",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "771 Haywood Rd",
     "coordinates": [
       -82.5941,
@@ -2513,6 +2603,8 @@
   {
     "id": "westville-pub",
     "name": "Westville Pub",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "777 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2567,6 +2659,8 @@
   {
     "id": "rowan-coffee",
     "name": "Rowan Coffee",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "785 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2635,6 +2729,8 @@
   {
     "id": "character-study",
     "name": "Character Study",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "797 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2689,6 +2785,8 @@
   {
     "id": "odds-cafe",
     "name": "Odd's Cafe",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "800 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2756,6 +2854,8 @@
   {
     "id": "plant-bar",
     "name": "Plant Bar",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "919 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2817,6 +2917,8 @@
   {
     "id": "asheville-dispensary",
     "name": "Asheville Dispensary",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "919 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2870,6 +2972,8 @@
   {
     "id": "izzys-coffee-house",
     "name": "Izzy's Coffee House",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "976 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2930,6 +3034,8 @@
   {
     "id": "firestorm-books-coffee",
     "name": "Firestorm Books & Coffee",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "1022 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -2991,6 +3097,8 @@
   {
     "id": "diatribe-brewing",
     "name": "Diatribe Brewing Co.",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "1042 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -3044,6 +3152,8 @@
   {
     "id": "mocha-box-coffee",
     "name": "Mocha Box Coffee",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "1050 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -3127,6 +3237,8 @@
     "lastVerified": "2026-12-15",
     "id": "the-odd",
     "name": "The Odd",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "1045 Haywood Rd",
     "coordinates": [
       -82.6044,
@@ -3159,6 +3271,8 @@
   {
     "id": "leos-house-of-thirst",
     "name": "Leo's House of Thirst",
+    "bestOf": true,
+    "instagramFollowers": null,
     "address": "1055 Haywood Rd",
     "city": "Asheville",
     "state": "NC",
@@ -3213,6 +3327,8 @@
   {
     "id": "drawing-board-tattoo",
     "name": "Drawing Board Tattoo",
+    "bestOf": false,
+    "instagramFollowers": null,
     "address": "1061 Haywood Rd",
     "city": "Asheville",
     "state": "NC",

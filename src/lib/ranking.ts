@@ -1,18 +1,17 @@
 // Ranks every place on Haywood Road by its Instagram following.
 //
-// Counts live in src/data/followers.json, one number per place id.
-// Leave a place as null until its count is known. Places with a count
+// Counts live on each place in src/data/shops.json as instagramFollowers.
+// Leave it null until the count is known. Places with a count
 // come first, biggest following first. Places without one follow in
 // road order, east to west, so the list still reads well while the
 // counts are being filled in.
 import shopsData from '@/data/shops.json'
-import followersData from '@/data/followers.json'
 
 /** Places at or above this many followers are marked as the road's most followed. */
 export const FOLLOWER_CUTOFF = 10000
 
 const shops = shopsData as any[]
-const followers = followersData as Record<string, number | null>
+const followers: Record<string, unknown> = Object.fromEntries(shops.map(s => [s.id, s.instagramFollowers]))
 
 export type RankedPlace = {
   shop: any

@@ -5,7 +5,6 @@ import { useState, useEffect, use } from 'react'
 import Link from 'next/link'
 import shopsData from '@/data/shops.json'
 import layersData from '@/data/layers.json'
-import bestOfData from '@/data/bestOf.json'
 import triviaData from '@/data/trivia.json'
 import { getStamps, addStamp, type StampRecord } from '@/lib/stamps'
 import { usePhone } from '@/lib/usePhone'
@@ -18,7 +17,7 @@ const trivia = triviaData as any[]
 const layers = layersData as any[]
 
 // The guide's places in road order, east end first, for Previous / Next on guide pages.
-const bestIds = new Set((bestOfData as { ids: string[] }).ids)
+const bestIds = new Set(shops.filter(s => s.bestOf).map(s => s.id as string))
 const guideOrder = shops
   .filter(s => bestIds.has(s.id))
   .sort((a, b) => b.coordinates[0] - a.coordinates[0])

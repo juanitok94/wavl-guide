@@ -54,16 +54,20 @@ body {
 .hh-hero-media {
   position: relative;
   flex: 1 1 auto;
-  min-height: 36svh;
+  display: flex;
+  min-height: 34svh;
+}
+.hh-hero-photo {
+  position: relative;
+  flex: 1 1 auto;
   overflow: hidden;
-  background: #0d1f3c;
+  background: #1a3560;
 }
 .hh-hero-drift {
   position: absolute;
   top: calc(var(--hh-drift) * -1);
   right: 0; bottom: 0; left: 0;
 }
-.hh-hero-drift img { width: 100%; height: 100%; object-fit: cover; }
 .hh-scroll-cue {
   display: none;
   position: absolute;

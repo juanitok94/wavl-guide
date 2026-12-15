@@ -1,16 +1,10 @@
 import Link from 'next/link'
 import RoadGuide from '@/components/RoadGuide'
 import HopFeature from '@/components/HopFeature'
-import bestOfData from '@/data/bestOf.json'
 import shopsData from '@/data/shops.json'
-import HeroRoad from '@/components/HeroRoad'
+import Image from 'next/image'
 import HeroScroll from '@/components/HeroScroll'
 import { heroCssVars } from '@/components/heroConfig'
-import fs from 'node:fs'
-import path from 'node:path'
-
-// Drop a licensed Haywood Road photo at public/images/hero-haywood.jpg and the hero uses it in place of the drawn road.
-const heroPhoto = fs.existsSync(path.join(process.cwd(), 'public', 'images', 'hero-haywood.jpg'))
 
 const shops = shopsData as any[]
 
@@ -45,16 +39,21 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="hh-hero-media" aria-hidden="true">
-            <div className="hh-hero-drift">
-              {heroPhoto ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src="/images/hero-haywood.jpg" alt="" />
-              ) : (
-                <HeroRoad />
-              )}
+          {/* The link-preview photo of Haywood Road, set under the title like the Naples hero */}
+          <div className="hh-hero-media px-4 pb-5">
+            <div className="hh-hero-photo mx-auto w-full max-w-xl rounded-sm">
+              <div className="hh-hero-drift">
+                <Image
+                  src="/images/hero-haywood.png"
+                  alt="Haywood Road from above, West Asheville"
+                  fill
+                  priority
+                  sizes="(min-width: 640px) 576px, 100vw"
+                  className="object-cover opacity-85"
+                />
+              </div>
             </div>
-            <span className="hh-scroll-cue">
+            <span className="hh-scroll-cue" aria-hidden="true">
               <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
                 <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -109,7 +108,7 @@ export default function Home() {
       <RoadGuide />
 
       <p className="font-mono text-[10px] tracking-widest text-[#1a3560] opacity-50 uppercase text-center pb-6">
-        Haywood Road · {bestOfData.ids.length} places · East end to west end
+        Haywood Road · {shops.filter(s => s.bestOf).length} places · East end to west end
       </p>
 
       {/* THE PASSPORT WALK */}
