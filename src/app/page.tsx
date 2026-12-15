@@ -1,10 +1,9 @@
 import Link from 'next/link'
 import SiteNav from '@/components/SiteNav'
+import RoadGuide from '@/components/RoadGuide'
 import shopsData from '@/data/shops.json'
-import layersData from '@/data/layers.json'
 
 const shops = shopsData as any[]
-const layers = layersData as any[]
 
 const coreStops = shops
   .filter(s => s.passportType === 'core')
@@ -30,10 +29,10 @@ export default function Home() {
           Ledger
         </h2>
         <p className="text-[#c9a060] text-sm italic mt-3 opacity-70">
-          Along Haywood Road
+          The best of West Asheville, one road
         </p>
         <div className="flex items-center justify-center gap-3 mt-4 text-[#c9a060] opacity-50 text-sm">
-          <span>☕</span><span>✦</span><span>☕</span>
+          <span>✦</span><span>✦</span><span>✦</span>
         </div>
       </div>
       </header>
@@ -43,11 +42,14 @@ export default function Home() {
         <p className="font-serif text-lg leading-relaxed text-[#0d1f3c]">
           Haywood Road has carried people west for over a century,
           first as the old turnpike toward Haywood County. Today it
-          holds ten coffee shops that each feel like their own place.
+          holds breweries and bakeries, record shops and bookstores,
+          vintage racks, tattoo studios and ten coffee shops that each
+          feel like their own place.
         </p>
         <p className="font-serif text-lg leading-relaxed text-[#0d1f3c] mt-4">
-          This passport is a way to walk it. Start on the east
-          end and keep going west, one stamp at a time.
+          Browse the best of the road below. Then take the passport
+          and walk it: start on the east end and keep going west,
+          one stamp at a time.
         </p>
 
         {/* CTA */}
@@ -72,12 +74,18 @@ export default function Home() {
         </Link>
       </div>
 
-      {/* THE ROUTE */}
-      <div className="max-w-2xl mx-auto px-6 pb-6">
-        <div className="flex items-center gap-3 mb-6">
-          <h3 className="font-serif text-2xl font-bold text-[#0d1f3c]">The Route</h3>
+      {/* THE BEST OF HAYWOOD: every place, filter by kind, ranked by followers */}
+      <RoadGuide />
+
+      {/* THE PASSPORT WALK */}
+      <div className="max-w-2xl mx-auto px-6 pb-6 pt-4">
+        <div className="flex items-center gap-3 mb-2">
+          <h3 className="font-serif text-2xl font-bold text-[#0d1f3c]">The Passport Walk</h3>
           <div className="flex-1 border-t border-dashed border-[#1a3560] opacity-30" />
         </div>
+        <p className="font-serif italic text-sm text-[#1a3560] opacity-70 mb-5">
+          Ten coffee stops, each worth a stamp.
+        </p>
 
         {/* One list for the whole road, stop 1 to 10 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -147,10 +155,10 @@ export default function Home() {
         <p className="font-serif italic text-[#c9a060] text-sm opacity-70 leading-relaxed">
           Made with love by a seven-year West Asheville resident.
           <br />
-          These aren't just coffee shops — they're the living room of the neighborhood.
+          These aren't just shops. They're the living room of the neighborhood.
         </p>
         <p className="font-mono text-[10px] text-[#c9a060] opacity-50 tracking-widest mt-4">
-          #HaywoodHoppers · #WestAVLCoffee · #AVLLocal
+          #HaywoodHoppers · #WestAVL · #AVLLocal
         </p>
       </div>
 

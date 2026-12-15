@@ -24,8 +24,8 @@ const ibmMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Haywood Road Ledger — West Asheville Coffee Walk',
-  description: 'A walking ledger for Haywood Road, West Asheville NC. Ten stops. One road. Walk it.',
+  title: 'Haywood Road Ledger — The Best of West Asheville',
+  description: 'The best of Haywood Road, West Asheville NC: food, bars, books, vintage, tattoos and a ten-stamp coffee passport. One road. Walk it.',
 }
 
 export default function RootLayout({

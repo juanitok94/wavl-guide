@@ -4,6 +4,7 @@
 import { useState, useEffect, use } from 'react'
 import Link from 'next/link'
 import shopsData from '@/data/shops.json'
+import layersData from '@/data/layers.json'
 import triviaData from '@/data/trivia.json'
 import { getStamps, addStamp, type StampRecord } from '@/lib/stamps'
 import { usePhone } from '@/lib/usePhone'
@@ -14,6 +15,7 @@ import Stamp from '@/components/Stamp'
 
 const shops = shopsData as any[]
 const trivia = triviaData as any[]
+const layers = layersData as any[]
 
 const coreStops = shops
   .filter(s => s.passportType === 'core')
@@ -73,6 +75,9 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
   }
 
   const isCore = shop.passportType === 'core'
+  // Only passport places carry a stamp. Everything else on the road is a guide entry.
+  const canStamp = !!shop.stamp && (shop.passportType === 'core' || shop.passportType === 'bonus')
+  const mainLayer = layers.find(l => l.id === shop.layers?.[0])
 
   // Prev / Next navigation for core stops
   const coreIndex = coreStops.findIndex(s => s.id === slug)
@@ -122,6 +127,12 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
           </p>
         )}
 
+        {!isCore && mainLayer && (
+          <p className="font-mono text-[11px] tracking-widest text-white/70 uppercase">
+            {mainLayer.icon} {mainLayer.label} · Haywood Road
+          </p>
+        )}
+
         {isCore && (
           <p className="font-serif text-6xl font-black text-white/20 leading-none mt-2">
             {shop.passportStop}
@@ -146,8 +157,8 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
 
       <div className="max-w-lg mx-auto px-6 py-8">
 
-        {/* STAMP BUTTON */}
-        {!stamped ? (
+        {/* STAMP BUTTON (passport places only) */}
+        {canStamp && (!stamped ? (
           <button
             onClick={handleStamp}
             className="w-full py-4 bg-[#0d1f3c] text-[#f5f0e8] text-center
@@ -200,11 +211,11 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
               </p>
             )}
           </div>
-        )}
+        ))}
 
 
         {/* STORY */}
-        <div className="mt-8">
+        <div className={canStamp ? 'mt-8' : ''}>
           <h2 className="font-serif text-xl font-bold text-[#0d1f3c] leading-snug">
             {shop.story.headline}
           </h2>
@@ -377,7 +388,9 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
             if (navigator.share) {
               navigator.share({
                 title: shop.name,
-                text: `I just stamped ${shop.name} on the Haywood Road Ledger.`,
+                text: canStamp && stamped
+                  ? `I just stamped ${shop.name} on the Haywood Road Ledger.`
+                  : `${shop.name} on Haywood Road, from the Haywood Road Ledger.`,
                 url: window.location.href,
               })
             } else {
