@@ -137,3 +137,8 @@ body {
 @keyframes hh-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes hh-drift { from { transform: none; } to { transform: translateY(var(--hh-drift)); } }
 @keyframes hh-cue-nudge { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Today on Haywood card: a soft fade as the pick appears */
+.hh-featured-in { animation: hh-featured-in 400ms ease-out both; }
+@keyframes hh-featured-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hh-featured-in { animation: none; } }

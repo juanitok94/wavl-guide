@@ -3,6 +3,7 @@ import RoadGuide from '@/components/RoadGuide'
 import shopsData from '@/data/shops.json'
 import Image from 'next/image'
 import HeroScroll from '@/components/HeroScroll'
+import FeaturedShop from '@/components/FeaturedShop'
 import { heroCssVars } from '@/components/heroConfig'
 
 const shops = shopsData as any[]
@@ -61,6 +62,9 @@ export default function Home() {
         </div>
       </header>
       <HeroScroll />
+
+      {/* TODAY ON HAYWOOD: one place in the spotlight, new each day and each refresh */}
+      <FeaturedShop />
 
       {/* INTRO */}
       <div className="max-w-2xl mx-auto px-6 py-10">
