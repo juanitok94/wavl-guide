@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import RoadGuide from '@/components/RoadGuide'
-import HopFeature from '@/components/HopFeature'
 import shopsData from '@/data/shops.json'
 import Image from 'next/image'
 import HeroScroll from '@/components/HeroScroll'
@@ -81,28 +80,25 @@ export default function Home() {
 
         {/* CTA */}
         <Link
-          href="/passport"
+          href="/map"
           className="block w-full mt-8 py-4 bg-[#0d1f3c] text-[#f5f0e8] text-center
                      font-mono text-sm tracking-widest uppercase rounded-sm
                      shadow-[3px_3px_0_#c9a060] hover:translate-x-[-1px]
                      hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#c9a060]
                      transition-all"
         >
-          Start Your Passport
+          Explore the Map
         </Link>
 
         <Link
-          href="/map"
+          href="/passport"
           className="block w-full mt-3 py-4 border border-[#0d1f3c] text-[#0d1f3c]
                      text-center font-mono text-sm tracking-widest uppercase rounded-sm
                      hover:bg-[#0d1f3c] hover:text-[#f5f0e8] transition-all"
         >
-          Explore the Map
+          Start Your Passport
         </Link>
       </div>
-
-      {/* FEATURED: The Hop */}
-      <HopFeature />
 
       {/* THE BEST OF HAYWOOD: every place, filter by kind, ranked by followers */}
       <RoadGuide />

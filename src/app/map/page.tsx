@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useMemo, useRef } from 'react'
 import Link from 'next/link'
+import BigNav from '@/components/BigNav'
 import { shortNameOf } from '@/lib/names'
 import { spreadLabels } from '@/lib/mapLabels'
 import shopsData from '@/data/shops.json'
@@ -527,16 +528,8 @@ export default function MapPage() {
         </Link>
       </div>
 
-      {/* FOOTER */}
-      <div className="bg-[#0d1f3c] px-6 py-6 text-center border-t-2 border-[#c9a060]">
-        <Link
-          href="/"
-          className="font-mono text-xs text-[#c9a060] opacity-60
-                     hover:opacity-100 transition-opacity tracking-widest uppercase"
-        >
-          ← Back Home
-        </Link>
-      </div>
+      {/* FOOTER: big buttons home and to the passport */}
+      <BigNav here="map" />
 
       <style dangerouslySetInnerHTML={{ __html: `
         @keyframes slideUp {

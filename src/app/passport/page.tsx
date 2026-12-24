@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import BigNav from '@/components/BigNav'
 import Stamp from '@/components/Stamp'
 import shopsData from '@/data/shops.json'
 import badgesData from '@/data/badges.json'
@@ -179,16 +180,10 @@ export default function PassportPage() {
         </div>
       )}
 
-      {/* FOOTER */}
-      <div className="bg-[#0d1f3c] px-6 py-8 text-center border-t-2 border-[#c9a060]">
-        <Link
-          href="/"
-          className="font-mono text-xs text-[#c9a060] opacity-60
-                     hover:opacity-100 transition-opacity tracking-widest uppercase"
-        >
-          ← Back Home
-        </Link>
-        <p className="font-serif italic text-[#f5f0e8] text-sm opacity-50 mt-4 leading-relaxed">
+      {/* FOOTER: big buttons home and to the map */}
+      <BigNav here="passport" />
+      <div className="bg-[#0d1f3c] px-6 pb-8 text-center">
+        <p className="font-serif italic text-[#f5f0e8] text-sm opacity-50 leading-relaxed">
           Stamps are saved on this device.
           <br />
           No account needed. No data leaves your phone.

@@ -66,8 +66,18 @@
     "bg": "#F5EDD8",
     "icon": "🧺",
     "passportLayer": false,
-    "description": "Markets and bottle shops: food and drink to take home",
+    "description": "Markets, bottle shops and a general store: things to take home",
     "tier": "primary"
+  },
+  {
+    "id": "gifts",
+    "label": "Gifts & Goods",
+    "color": "#7a3f6e",
+    "bg": "#F3E8F0",
+    "icon": "🎁",
+    "passportLayer": false,
+    "description": "Gift shops, a general store and a magic supply shop",
+    "tier": "secondary"
   },
   {
     "id": "books",

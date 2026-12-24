@@ -1,7 +1,7 @@
 'use client'
 
-// Sticky top bar for every page, borrowed from the Switchyards passport: a big Back button on the
-// left (the wordmark on the homepage) and a menu button on the right, both 48px tap targets. The menu panel lists every page, with the
+// Sticky top bar for every page, borrowed from the Switchyards passport: big Back and Home buttons on
+// the left (the wordmark on the homepage) and a menu button on the right, all 48px tap targets. The menu panel lists every page, with the
 // stamp count beside "My Passport". It closes on a link tap, the X, a tap outside, or Escape;
 // focus moves into the panel on open and back to the button on close.
 
@@ -17,8 +17,8 @@ const CORE_IDS = (shopsData as { id: string; passportType?: string }[])
 
 const LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/passport', label: 'My Passport' },
   { href: '/map', label: 'The Map' },
+  { href: '/passport', label: 'My Passport' },
 ]
 
 // Stamp count straight from this device's storage. A number, so the snapshot is stable.
@@ -60,7 +60,10 @@ export default function SiteNav() {
             Haywood Road <span className="ml-1.5 italic font-normal text-[#c9a060]">Ledger</span>
           </Link>
         ) : (
-          <BackButton />
+          <div className="flex items-center gap-2">
+            <BackButton />
+            <HomeButton />
+          </div>
         )}
         <SiteMenu />
       </nav>
@@ -86,6 +89,24 @@ function BackButton() {
       </svg>
       Back
     </button>
+  )
+}
+
+// Home is always one tap away, never hidden in the menu.
+function HomeButton() {
+  return (
+    <Link
+      href="/"
+      className="flex min-h-12 items-center gap-2 rounded-full bg-[#c9a060] px-4
+                 font-mono text-sm uppercase tracking-widest text-[#0d1f3c] transition-colors
+                 hover:bg-[#e8c98a] active:bg-[#e8c98a]"
+    >
+      <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+        <path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" fill="none" stroke="currentColor" strokeWidth="2.2"
+              strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      Home
+    </Link>
   )
 }
 

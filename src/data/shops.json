@@ -2376,6 +2376,67 @@
     "lastVerified": "2026-03-15"
   },
   {
+    "city": "Asheville",
+    "state": "NC",
+    "zip": "28806",
+    "zone": "south",
+    "rating": null,
+    "reviewCount": null,
+    "passportStop": null,
+    "passportType": null,
+    "selloPersonality": null,
+    "hygge": false,
+    "stamp": null,
+    "offer": {
+      "active": false,
+      "type": "verbal",
+      "text": "",
+      "reward": ""
+    },
+    "nearbyPassportStops": [],
+    "placeId": null,
+    "status": "confirmed-open",
+    "lastVerified": "2026-12-24",
+    "verifiedOn": "2026-12-24",
+    "instagramFollowers": null,
+    "bestOf": true,
+    "id": "provisions-mercantile",
+    "name": "Provisions Mercantile",
+    "shortName": "Provisions",
+    "address": "728 Haywood Rd",
+    "coordinates": [
+      -82.5927,
+      35.57755
+    ],
+    "layers": [
+      "gifts",
+      "provisions"
+    ],
+    "multiLayer": true,
+    "selloColor": "#7d5f24",
+    "hours": {
+      "mon": "10AM\u20135PM",
+      "tue": "10AM\u20135PM",
+      "wed": "10AM\u20135PM",
+      "thu": "10AM\u20135PM",
+      "fri": "10AM\u20135PM",
+      "sat": "10AM\u20135PM",
+      "sun": "12PM\u20134PM",
+      "note": "A modern-day general store: locally made gifts and Asheville gift boxes."
+    },
+    "story": {
+      "headline": "A modern-day mercantile, where nostalgia meets craft.",
+      "body": "Provisions is a general store in the old West Asheville sense, stocked with gifts, apparel, jewelry and bags from makers, plus locally made Asheville gift boxes. It's a good place to find something to take home from the road.",
+      "insiderTip": "Need a thank-you for a client or a host? Ask about their Asheville gift boxes.",
+      "parkingNote": "Street parking. Across from The Hop West and Bebop."
+    },
+    "instagram": "provisionsmercantile",
+    "website": "provisionsmercantile.com",
+    "sourceUrl": "https://www.provisionsmercantile.com",
+    "geocodeSource": "needs manual check: placed by house number between 723 and 732 Haywood Rd (geocoder not reachable from the build session)",
+    "sourceNote": "Address and hours from the shop's own site footer (10a-5p Mon-Sat, 12p-4p Sun). Second store in Biltmore Village not listed here."
+  },
+  {
     "id": "reciprocity",
     "name": "Reciprocity",
     "bestOf": true,
@@ -2850,6 +2911,66 @@
     "placeId": "ChIJceCntPKMWYgRyxJEega4qtk",
     "status": "confirmed-open",
     "lastVerified": "2026-03-15"
+  },
+  {
+    "city": "Asheville",
+    "state": "NC",
+    "zip": "28806",
+    "zone": "south",
+    "rating": null,
+    "reviewCount": null,
+    "passportStop": null,
+    "passportType": null,
+    "selloPersonality": null,
+    "hygge": false,
+    "stamp": null,
+    "offer": {
+      "active": false,
+      "type": "verbal",
+      "text": "",
+      "reward": ""
+    },
+    "nearbyPassportStops": [],
+    "placeId": null,
+    "status": "confirmed-open",
+    "lastVerified": "2026-12-24",
+    "verifiedOn": "2026-12-24",
+    "instagramFollowers": null,
+    "bestOf": true,
+    "id": "house-of-black-cat-magic",
+    "name": "House of Black Cat Magic",
+    "shortName": "Black Cat Magic",
+    "address": "841 Haywood Rd",
+    "coordinates": [
+      -82.5968,
+      35.5797
+    ],
+    "layers": [
+      "gifts"
+    ],
+    "multiLayer": false,
+    "selloColor": "#1a1a2e",
+    "hours": {
+      "mon": "11AM\u20137PM",
+      "tue": "closed",
+      "wed": "11AM\u20137PM",
+      "thu": "11AM\u20137PM",
+      "fri": "11AM\u20137PM",
+      "sat": "11AM\u20137PM",
+      "sun": "11AM\u20137PM",
+      "note": "Spiritual supplies shop and black cat lounge."
+    },
+    "story": {
+      "headline": "Half magic supply shop, half black cat lounge.",
+      "body": "House of Black Cat Magic sells spiritual supplies for the modern practitioner, and next to the shop is a lounge full of black cats waiting for homes. It was voted the best cat cafe in the country in USA Today's 10Best readers' poll in 2026.",
+      "insiderTip": "Come for the cats, stay for the candles. Closed Tuesdays.",
+      "parkingNote": "Street parking."
+    },
+    "instagram": "houseofblackcatmagic",
+    "website": "houseofblackcatmagic.com",
+    "sourceUrl": "https://www.houseofblackcatmagic.com/",
+    "geocodeSource": "needs manual check: placed by house number between 800 and 919 Haywood Rd (geocoder not reachable from the build session)",
+    "sourceNote": "Address, hours and description from the shop's own site. 10Best award from WLOS, July 1 2026."
   },
   {
     "id": "plant-bar",

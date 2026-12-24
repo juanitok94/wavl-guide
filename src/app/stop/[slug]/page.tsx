@@ -3,6 +3,7 @@
 
 import { useState, useEffect, use } from 'react'
 import Link from 'next/link'
+import BigNav from '@/components/BigNav'
 import shopsData from '@/data/shops.json'
 import layersData from '@/data/layers.json'
 import triviaData from '@/data/trivia.json'
@@ -70,9 +71,17 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
           <p className="font-serif text-2xl text-[#0d1f3c] mb-4">Stop not found</p>
           <Link
             href="/passport"
-            className="font-mono text-sm text-[#1a3560] underline underline-offset-4"
+            className="inline-flex min-h-12 items-center rounded-sm bg-[#0d1f3c] px-6 font-mono text-sm
+                       uppercase tracking-widest text-[#f5f0e8] shadow-[3px_3px_0_#c9a060]"
           >
-            ← Back to Passport
+            Back to Passport
+          </Link>
+          <Link
+            href="/"
+            className="mt-3 flex min-h-12 items-center justify-center rounded-sm border border-[#0d1f3c]
+                       px-6 font-mono text-sm uppercase tracking-widest text-[#0d1f3c]"
+          >
+            Home
           </Link>
         </div>
       </main>
@@ -505,16 +514,8 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
 
       </div>
 
-      {/* FOOTER */}
-      <div className="bg-[#0d1f3c] px-6 py-6 text-center border-t-2 border-[#c9a060]">
-        <Link
-          href="/passport"
-          className="font-mono text-xs text-[#c9a060] opacity-60
-                     hover:opacity-100 transition-opacity tracking-widest uppercase"
-        >
-          ← Back to Passport
-        </Link>
-      </div>
+      {/* FOOTER: big buttons home, to the map and to the passport */}
+      <BigNav />
 
       {/* Inline animation keyframes */}
       <style dangerouslySetInnerHTML={{ __html: `
