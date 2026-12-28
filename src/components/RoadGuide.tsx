@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import layersData from '@/data/layers.json'
-import { rankedPlaces, formatFollowers, FOLLOWER_CUTOFF, type RankedPlace } from '@/lib/ranking'
+import { rankedPlaces, formatFollowers, type RankedPlace } from '@/lib/ranking'
 import { isOpen, openStatus, type OpenStatus } from '@/lib/hours'
 import { useNow } from '@/lib/useNow'
 import OpenBadge from '@/components/OpenBadge'
@@ -14,7 +14,10 @@ import { OPEN_NOW_EVENT } from '@/components/OpenNowLine'
 const layers = layersData as any[]
 // The guide is a hand-picked sampling, not every business on the road.
 // Set bestOf to true or false on a place in src/data/shops.json to change who makes the cut.
-const places = rankedPlaces().filter(p => p.shop.bestOf === true)
+// Road order, east end first, the way a visitor walks it. Open places move to the top once the
+// phone's clock is read. Follower counts stay on the cards (and in shops.json for funder reports).
+const roadOrder = (a: RankedPlace, b: RankedPlace) => b.shop.coordinates[0] - a.shop.coordinates[0]
+const places = rankedPlaces().filter(p => p.shop.bestOf === true).sort(roadOrder)
 
 // Only offer filters that have at least one place behind them.
 const countFor = (id: string) =>
@@ -52,14 +55,16 @@ export default function RoadGuide() {
   }, [now])
   const openCount = places.filter(p => { const st = status.get(p.shop.id); return st ? isOpen(st) : false }).length
 
+  const openHere = (p: RankedPlace) => { const st = status.get(p.shop.id); return st ? isOpen(st) : false }
   const shown = useMemo(() => {
     const byKind = active === 'all' ? places : places.filter(p => p.shop.layers?.includes(active))
-    if (!openOnly || !now) return byKind
-    return byKind.filter(p => { const st = status.get(p.shop.id); return st ? isOpen(st) : false })
+    if (!now) return byKind
+    if (openOnly) return byKind.filter(openHere)
+    return [...byKind.filter(openHere), ...byKind.filter(p => !openHere(p))]
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, openOnly, now, status])
-  const top = shown.filter(p => p.mostFollowed)
-  const rest = shown.filter(p => !p.mostFollowed)
-  const anyCounts = places.some(p => p.followers !== null)
+  const top = now ? shown.filter(openHere) : []
+  const rest = now ? shown.filter(p => !openHere(p)) : shown
 
   return (
     <div id="best" className="max-w-2xl mx-auto px-6 pb-6 scroll-mt-20">
@@ -68,9 +73,7 @@ export default function RoadGuide() {
         <div className="flex-1 border-t border-dashed border-[#1a3560] opacity-30" />
       </div>
       <p className="font-serif italic text-sm text-[#1a3560] opacity-70 mb-5">
-        {anyCounts
-          ? 'A hand-picked sampling of the road. The places with the biggest Instagram followings come first.'
-          : 'A hand-picked sampling of the road, east to west.'}
+        A hand-picked sampling of the road, east end to west. What&rsquo;s open now comes first.
       </p>
 
       {/* Open now: the question a visitor standing on the road asks first */}
@@ -164,7 +167,7 @@ export default function RoadGuide() {
 
       {top.length > 0 && (
         <>
-          <SectionLabel>Most followed · {formatFollowers(FOLLOWER_CUTOFF)}+</SectionLabel>
+          <SectionLabel>Open now</SectionLabel>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
             {top.map(p => <PlaceCard key={p.shop.id} place={p} active={active} status={status.get(p.shop.id) ?? null} />)}
           </div>
@@ -173,7 +176,7 @@ export default function RoadGuide() {
 
       {rest.length > 0 && (
         <>
-          {top.length > 0 && <SectionLabel>Also on Haywood</SectionLabel>}
+          {top.length > 0 && <SectionLabel>Later, or another day</SectionLabel>}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {rest.map(p => <PlaceCard key={p.shop.id} place={p} active={active} status={status.get(p.shop.id) ?? null} />)}
           </div>
@@ -193,7 +196,7 @@ function SectionLabel({ children }: { children: ReactNode }) {
 }
 
 function PlaceCard({ place, active, status }: { place: RankedPlace; active: string; status: OpenStatus | null }) {
-  const { shop, followers, rank } = place
+  const { shop, followers } = place
   // Show the layer the visitor filtered by, else the place's main one.
   const layer = layerById[active] ?? layerById[shop.layers?.[0]]
   const onPassport = shop.passportType === 'core' || shop.passportType === 'bonus'
@@ -211,7 +214,7 @@ function PlaceCard({ place, active, status }: { place: RankedPlace; active: stri
         style={{ backgroundColor: shop.selloColor || '#1a3560' }}
         aria-hidden
       >
-        {rank ?? layer?.icon ?? '✦'}
+        {layer?.icon ?? '✦'}
       </span>
       <div className="flex-1 min-w-0">
         <p className="font-serif font-bold text-[#0d1f3c] text-base truncate">{shop.name}</p>

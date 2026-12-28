@@ -314,6 +314,11 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
               {shop.hours.note}
             </p>
           )}
+          {shop.hoursUnconfirmed && (
+            <p className="font-mono text-[10px] tracking-wider text-[#7d5f24] mt-2">
+              We haven&rsquo;t rechecked these hours lately. Worth a quick call before you go.
+            </p>
+          )}
         </div>
 
         {/* PARKING */}

@@ -59,7 +59,9 @@
     "website": "cooperativecoffeeroasters.com",
     "placeId": "ChIJL60p-ZuLWYgRYoApnJf1b6E",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursSourceUrl": "https://cooperativecoffeeroasters.com/pages/the-roastery",
+    "hoursVerifiedOn": "2026-12-28"
   },
   {
     "city": "Asheville",
@@ -169,7 +171,9 @@
     "website": null,
     "placeId": "ChIJQe6kRLiMWYgR4rOctLgqJ14",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "archetype-brewing",
@@ -224,7 +228,9 @@
     "website": null,
     "placeId": "ChIJE0uifLiMWYgRVfzISr9OUOU",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "smokey-bear-hemp",
@@ -279,7 +285,9 @@
     "website": "smokeybearhempco.com",
     "placeId": null,
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: own site blocks automated reading. Hours shown are from 2026-03-15."
   },
   {
     "id": "gan-shan-west",
@@ -334,7 +342,9 @@
     "website": null,
     "placeId": "ChIJRcpcfriMWYgRyiNiKgjv0NM",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "heron-mark-tattoo",
@@ -356,14 +366,14 @@
     "rating": 4.9,
     "reviewCount": 120,
     "hours": {
-      "mon": "by appointment",
-      "tue": "by appointment",
-      "wed": "by appointment",
-      "thu": "by appointment",
-      "fri": "by appointment",
-      "sat": "by appointment",
-      "sun": "by appointment",
-      "note": "Appointment recommended. Gallery shows and events hosted here."
+      "mon": "11AM\u20138PM",
+      "tue": "11AM\u20138PM",
+      "wed": "11AM\u20138PM",
+      "thu": "11AM\u20138PM",
+      "fri": "11AM\u20138PM",
+      "sat": "11AM\u20138PM",
+      "sun": "appointment only",
+      "note": "Walk-ins welcome Mon-Sat. Sunday by appointment. Gallery shows and events hosted here."
     },
     "passportStop": null,
     "passportType": null,
@@ -389,7 +399,9 @@
     "website": "heronmarktattoo.com",
     "placeId": null,
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursSourceUrl": "https://heronmarktattoo.com",
+    "hoursVerifiedOn": "2026-12-28"
   },
   {
     "id": "owl-bakery",
@@ -459,7 +471,9 @@
     "website": null,
     "placeId": "ChIJlaEEfriMWYgRJxjPoqPIMK8",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "city": "Asheville",
@@ -576,7 +590,9 @@
     "website": null,
     "placeId": "ChIJWXE9V7-MWYgR7Fo4b8l10Z8",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "cellarest-beer-project",
@@ -631,7 +647,9 @@
     "website": null,
     "placeId": "ChIJCYBveFiNWYgRKAIwX2ljjrc",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "walk",
@@ -687,7 +705,9 @@
     "website": null,
     "placeId": "ChIJ85TCY7-MWYgRrmSmhLbKJeM",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "harvest-records",
@@ -742,7 +762,9 @@
     "website": null,
     "placeId": "ChIJx_3IdsCMWYgROuVNyS_RY4k",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "flora-forage",
@@ -765,13 +787,13 @@
     "rating": 4.7,
     "reviewCount": 271,
     "hours": {
-      "mon": "8AM\u20134PM",
+      "mon": "10AM\u20135PM",
       "tue": "closed",
-      "wed": "8AM\u20136PM",
-      "thu": "8AM\u20136PM",
-      "fri": "8AM\u20136PM",
-      "sat": "8AM\u20136PM",
-      "sun": "9AM\u20134PM",
+      "wed": "10AM\u20135PM",
+      "thu": "10AM\u20135PM",
+      "fri": "10AM\u20135PM",
+      "sat": "10AM\u20135PM",
+      "sun": "10AM\u20135PM",
       "note": "Forage caf\u00e9 is inside and behind Flora floral shop"
     },
     "passportStop": 3,
@@ -813,7 +835,9 @@
     "website": "florabotanicalliving.com",
     "placeId": "ChIJv9G_fsCMWYgR0Mg_UafKqf0",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: own site (florabotanicalliving.com) conflicts: its Hours block says Mon, Wed-Sun 10am-5pm, Tue closed; its Flora and Forage lists say Thu-Sat 10-8 and Mon closed in winter. Set to the Hours block; was 8AM-4PM/6PM."
   },
   {
     "id": "bagatelle-books",
@@ -835,10 +859,10 @@
     "rating": 4.8,
     "reviewCount": 45,
     "hours": {
-      "mon": "11AM\u20136PM",
-      "tue": "11AM\u20136PM",
-      "wed": "11AM\u20136PM",
-      "thu": "11AM\u20136PM",
+      "mon": "11AM\u20135PM",
+      "tue": "closed",
+      "wed": "11AM\u20135PM",
+      "thu": "11AM\u20135PM",
       "fri": "11AM\u20136PM",
       "sat": "11AM\u20136PM",
       "sun": "11AM\u20135PM",
@@ -868,7 +892,9 @@
     "website": "bagatellebooks.com",
     "placeId": null,
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursSourceUrl": "https://bagatellebooks.com",
+    "hoursVerifiedOn": "2026-12-28"
   },
   {
     "id": "early-girl-eatery",
@@ -923,7 +949,9 @@
     "website": null,
     "placeId": "ChIJq6q6cMCMWYgRSJTvkVO76M4",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "emote",
@@ -978,7 +1006,9 @@
     "website": null,
     "placeId": "ChIJ4X8HMd6NWYgRd1si60PNL6o",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "asheville-kava-coffee",
@@ -1040,7 +1070,9 @@
     "website": "kavaxcoffee.com",
     "placeId": "ChIJBah0NS6NWYgRLjqLFPp78DU",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: own site could not be read. Hours shown are from 2026-03-15."
   },
   {
     "id": "the-whale",
@@ -1095,7 +1127,9 @@
     "website": null,
     "placeId": "ChIJ3SE2UJWMWYgRfzX0QYry9Wg",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "haywood-common",
@@ -1150,7 +1184,9 @@
     "website": null,
     "placeId": "ChIJVSG7UZWMWYgRgpOylNuLT7U",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "haywood-famous",
@@ -1214,7 +1250,9 @@
     "placeId": "ChIJWZA8YICNWYgRP6jtlCK-9xs",
     "status": "confirmed-open",
     "lastVerified": "2026-03-15",
-    "note": "Was core stop 4 until 2026-12-14, when John swapped in Dobra Tea. Kept as a directory listing."
+    "note": "Was core stop 4 until 2026-12-14, when John swapped in Dobra Tea. Kept as a directory listing.",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: own site says limited hours starting 08/05 with no times. Hours shown are from 2026-03-15."
   },
   {
     "id": "one-world-brewing",
@@ -1270,7 +1308,9 @@
     "website": null,
     "placeId": "ChIJxQcAS5WMWYgR6-TX6KyC5Zc",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "woodland-tattoo",
@@ -1325,7 +1365,9 @@
     "website": "woodlandtattoo.com",
     "placeId": null,
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursSourceUrl": "https://woodlandtattoo.com",
+    "hoursVerifiedOn": "2026-12-28"
   },
   {
     "id": "seven-swords-tattoo",
@@ -1380,7 +1422,9 @@
     "website": "sevenswordstattoocompany.com",
     "placeId": null,
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursSourceUrl": "https://sevenswordstattoocompany.com",
+    "hoursVerifiedOn": "2026-12-28"
   },
   {
     "id": "hail-mary",
@@ -1402,13 +1446,13 @@
     "rating": 4.7,
     "reviewCount": 228,
     "hours": {
-      "mon": "11AM\u201310PM",
+      "mon": "11AM\u20139:30PM",
       "tue": "closed",
-      "wed": "11AM\u201310PM",
-      "thu": "11AM\u201310PM",
-      "fri": "11AM\u201311PM",
-      "sat": "11AM\u201311PM",
-      "sun": "11AM\u201310PM",
+      "wed": "11AM\u20139:30PM",
+      "thu": "11AM\u20139:30PM",
+      "fri": "11AM\u201310:30PM",
+      "sat": "11AM\u201310:30PM",
+      "sun": "11AM\u20139:30PM",
       "note": "In the old Tastee Diner spot. Smash burgers and hot chicken."
     },
     "passportStop": null,
@@ -1435,7 +1479,10 @@
     "website": null,
     "placeId": "ChIJPT_gZbyNWYgRagHTrjsbutc",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursSourceUrl": "https://toast.app/r/burger-kween-575-haywood-road/order",
+    "hoursVerifiedOn": "2026-12-28",
+    "hoursCheckNote": "2026-12-28: from the restaurant's own Toast ordering page (named Hail Mary, 575 Haywood Road); its own site was not checked."
   },
   {
     "id": "chlorophyll",
@@ -1490,7 +1537,9 @@
     "website": null,
     "placeId": "ChIJ6UnuWNmNWYgRaXIuNHtW57k",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "deep-time-coffee",
@@ -1551,7 +1600,9 @@
     "website": "deeptimeavl.org",
     "placeId": "ChIJK_S1VgCNWYgR0o_FnZaahfk",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: own site lists no hours. Hours shown are from 2026-03-15."
   },
   {
     "id": "local-604-bottle-shop",
@@ -1607,7 +1658,9 @@
     "website": null,
     "placeId": "ChIJZfKts5SMWYgRsrrB_ZUFK10",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "girl-and-goblin",
@@ -1662,7 +1715,9 @@
     "website": "girlandgoblin.com",
     "placeId": null,
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursSourceUrl": "https://girlandgoblin.com",
+    "hoursVerifiedOn": "2026-12-28"
   },
   {
     "city": "Asheville",
@@ -1773,7 +1828,9 @@
     "website": null,
     "placeId": "ChIJhRm6BVfzWYgRAAeUcqP9MlA",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "west-avl-street-market",
@@ -1828,7 +1885,9 @@
     "website": null,
     "placeId": "ChIJa1lPOACNWYgRnyJU7D6H64w",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "twice-round-vintage",
@@ -1883,7 +1942,9 @@
     "website": null,
     "placeId": "ChIJpYy4teyMWYgRiqUucOXjINY",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "city": "Asheville",
@@ -2010,7 +2071,9 @@
     "website": null,
     "placeId": "ChIJXxgLg_WNWYgR_4fSD-zTuAQ",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "revolve",
@@ -2065,7 +2128,9 @@
     "website": null,
     "placeId": "ChIJddqK4C2NWYgR7QDvZlCI7NA",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "city": "Asheville",
@@ -2373,7 +2438,9 @@
     "website": null,
     "placeId": "ChIJl3gkeQCNWYgRqWPMIHukNyU",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "city": "Asheville",
@@ -2489,7 +2556,9 @@
     "website": null,
     "placeId": "ChIJgWRXpvKMWYgR5UmT59VDGPw",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "west-end-bakery",
@@ -2549,7 +2618,9 @@
     "website": null,
     "placeId": "ChIJMUCVUe2MWYgRHp-CqG6HP-A",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "the-brew-pump",
@@ -2604,7 +2675,9 @@
     "website": null,
     "placeId": "ChIJIWcpWO2MWYgRt40Kbd25lpc",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "city": "Asheville",
@@ -2715,7 +2788,9 @@
     "website": null,
     "placeId": "ChIJL0ZcVe2MWYgRcG14yTPR7wk",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "rowan-coffee",
@@ -2785,7 +2860,9 @@
     "website": "rowancoffee.com",
     "placeId": "ChIJbyl31yqNWYgRQR71rHez8H4",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursSourceUrl": "https://rowancoffee.com",
+    "hoursVerifiedOn": "2026-12-28"
   },
   {
     "id": "character-study",
@@ -2810,12 +2887,12 @@
     "hours": {
       "mon": "4PM\u201311PM",
       "tue": "4PM\u201311PM",
-      "wed": "closed",
+      "wed": "4PM\u201311PM",
       "thu": "4PM\u201311PM",
-      "fri": "4PM\u201312AM",
-      "sat": "4PM\u201312AM",
+      "fri": "4PM\u201311PM",
+      "sat": "4PM\u201311PM",
       "sun": "4PM\u201311PM",
-      "note": "Closed Wednesdays. $8 Bagatelle books. $9 daily drink specials."
+      "note": "$8 Bagatelle books. $9 daily drink specials."
     },
     "passportStop": null,
     "passportType": null,
@@ -2841,7 +2918,10 @@
     "website": "characterstudybar.com",
     "placeId": null,
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursSourceUrl": "https://characterstudybar.com",
+    "hoursVerifiedOn": "2026-12-28",
+    "hoursCheckNote": "2026-12-28: own site says Open Daily 4pm-11pm; data had closed Wednesdays and midnight Fri-Sat."
   },
   {
     "id": "odds-cafe",
@@ -2910,7 +2990,9 @@
     "website": "oddscafe.com",
     "placeId": "ChIJceCntPKMWYgRyxJEega4qtk",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursSourceUrl": "https://oddscafe.com",
+    "hoursVerifiedOn": "2026-12-28"
   },
   {
     "city": "Asheville",
@@ -3033,7 +3115,9 @@
     "website": "visitplantbar.com",
     "placeId": "ChIJoQJReSCNWYgRbpBVWw1NvUs",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: own site lists no hours for the Haywood location. Hours shown are from 2026-03-15."
   },
   {
     "id": "asheville-dispensary",
@@ -3088,7 +3172,9 @@
     "website": "avldispensary.com",
     "placeId": null,
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursSourceUrl": "https://avldispensary.com/location/asheville-dispensary-west-asheville-north-carolina/",
+    "hoursVerifiedOn": "2026-12-28"
   },
   {
     "id": "izzys-coffee-house",
@@ -3150,7 +3236,9 @@
     "website": null,
     "placeId": "ChIJDQ8X4oqMWYgRG5YXW9qVUO4",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "firestorm-books-coffee",
@@ -3213,7 +3301,9 @@
     "website": "firestormbooks.com",
     "placeId": null,
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: own site did not load as text. Hours shown are from 2026-03-15."
   },
   {
     "id": "diatribe-brewing",
@@ -3239,8 +3329,8 @@
       "tue": "3PM\u20139:30PM",
       "wed": "3PM\u20139:30PM",
       "thu": "3PM\u20139:30PM",
-      "fri": "12PM\u20139:30PM",
-      "sat": "12PM\u20139:30PM",
+      "fri": "2PM\u201310PM",
+      "sat": "12PM\u201310PM",
       "sun": "12PM\u20138:30PM",
       "note": "2025 World Beer Cup gold medal. Best new brewery in the US per VinePair."
     },
@@ -3268,7 +3358,9 @@
     "website": "diatribebrewing.com",
     "placeId": "ChIJbcu7iRuNWYgRbfGvjIKYxE0",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursSourceUrl": "https://diatribebrewing.com",
+    "hoursVerifiedOn": "2026-12-28"
   },
   {
     "id": "mocha-box-coffee",
@@ -3331,7 +3423,9 @@
     "website": null,
     "placeId": "ChIJbWd4AQCNWYgRc6EYhN_oKEM",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "city": "Asheville",
@@ -3443,7 +3537,9 @@
     "website": null,
     "placeId": "ChIJY5oBL9aNWYgRMle9Jx5CQcE",
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: no own website found by search; directories not used. Hours shown are from 2026-03-15."
   },
   {
     "id": "drawing-board-tattoo",
@@ -3498,6 +3594,8 @@
     "website": "drawingboardtattoo.com",
     "placeId": null,
     "status": "confirmed-open",
-    "lastVerified": "2026-03-15"
+    "lastVerified": "2026-03-15",
+    "hoursUnconfirmed": true,
+    "hoursCheckNote": "2026-12-28: own site says walk-ins accepted but lists no hours on its home page. Hours shown are from 2026-03-15."
   }
 ]
