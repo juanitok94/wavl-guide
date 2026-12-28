@@ -9,6 +9,8 @@ import { spreadLabels } from '@/lib/mapLabels'
 import shopsData from '@/data/shops.json'
 import layersData from '@/data/layers.json'
 import { getStamps, type StampRecord } from '@/lib/stamps'
+import OpenBadge from '@/components/OpenBadge'
+import { openStatus } from '@/lib/hours'
 
 const shops = shopsData as any[]
 const layers = layersData as any[]
@@ -405,6 +407,7 @@ export default function MapPage() {
                     <span className={isClosed ? 'text-[#b5451b]' : 'text-[#0d1f3c]'}>
                       {todayHours}
                     </span>
+                    <OpenBadge status={openStatus(selectedShop.hours, new Date())} className="ml-3" />
                   </p>
                 ) : null
               })()}

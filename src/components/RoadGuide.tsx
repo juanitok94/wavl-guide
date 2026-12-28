@@ -2,10 +2,14 @@
 
 // The whole of Haywood Road in one list, in the spirit of the Naples guide's
 // route filter: pick a kind of place, see the best of it.
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import layersData from '@/data/layers.json'
 import { rankedPlaces, formatFollowers, FOLLOWER_CUTOFF, type RankedPlace } from '@/lib/ranking'
+import { isOpen, openStatus, type OpenStatus } from '@/lib/hours'
+import { useNow } from '@/lib/useNow'
+import OpenBadge from '@/components/OpenBadge'
+import { OPEN_NOW_EVENT } from '@/components/OpenNowLine'
 
 const layers = layersData as any[]
 // The guide is a hand-picked sampling, not every business on the road.
@@ -30,11 +34,29 @@ const layerById = Object.fromEntries(layers.map(l => [l.id, l]))
 
 export default function RoadGuide() {
   const [active, setActive] = useState('all')
+  const [openOnly, setOpenOnly] = useState(false)
+  const now = useNow()
 
-  const shown = useMemo(
-    () => active === 'all' ? places : places.filter(p => p.shop.layers?.includes(active)),
-    [active],
-  )
+  // The hero's "open right now" line turns this filter on.
+  useEffect(() => {
+    const on = () => setOpenOnly(true)
+    window.addEventListener(OPEN_NOW_EVENT, on)
+    return () => window.removeEventListener(OPEN_NOW_EVENT, on)
+  }, [])
+
+  // Where each place stands right now (empty until the clock is read on the phone).
+  const status = useMemo(() => {
+    const out = new Map<string, OpenStatus>()
+    if (now) for (const p of places) out.set(p.shop.id, openStatus(p.shop.hours, now))
+    return out
+  }, [now])
+  const openCount = places.filter(p => { const st = status.get(p.shop.id); return st ? isOpen(st) : false }).length
+
+  const shown = useMemo(() => {
+    const byKind = active === 'all' ? places : places.filter(p => p.shop.layers?.includes(active))
+    if (!openOnly || !now) return byKind
+    return byKind.filter(p => { const st = status.get(p.shop.id); return st ? isOpen(st) : false })
+  }, [active, openOnly, now, status])
   const top = shown.filter(p => p.mostFollowed)
   const rest = shown.filter(p => !p.mostFollowed)
   const anyCounts = places.some(p => p.followers !== null)
@@ -50,6 +72,32 @@ export default function RoadGuide() {
           ? 'A hand-picked sampling of the road. The places with the biggest Instagram followings come first.'
           : 'A hand-picked sampling of the road, east to west.'}
       </p>
+
+      {/* Open now: the question a visitor standing on the road asks first */}
+      <button
+        type="button"
+        onClick={() => setOpenOnly(o => !o)}
+        aria-pressed={openOnly}
+        disabled={!now}
+        className={`flex w-full items-center justify-between gap-3 min-h-12 px-4 mb-3 rounded-sm border
+                    font-mono text-xs tracking-widest uppercase transition-all
+                    ${openOnly
+                      ? 'bg-[#0d1f3c] text-[#c9a060] border-[#0d1f3c] shadow-[2px_2px_0_#c9a060]'
+                      : 'bg-white/60 border-[#1a3560]/25 text-[#0d1f3c] hover:bg-white/90'}`}
+      >
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-[#c9a060] hh-open-dot" />
+          Open now
+        </span>
+        <span className={openOnly ? 'opacity-80' : 'opacity-50'}>
+          {now ? `${openCount} of ${places.length}` : ''}
+        </span>
+      </button>
+      {openOnly && (
+        <p className="font-mono text-[10px] tracking-wider text-[#1a3560] opacity-60 -mt-1 mb-3">
+          From each place’s posted hours. Holidays can differ.
+        </p>
+      )}
 
       {/* Category buttons: one tap shows every place of that kind */}
       <div className="grid grid-cols-3 gap-2 mb-3" role="group" aria-label="Show places by kind">
@@ -105,11 +153,20 @@ export default function RoadGuide() {
         </div>
       )}
 
+      {shown.length === 0 && (
+        <p className="font-serif italic text-base text-[#1a3560] py-6 text-center">
+          Nothing of that kind is open right now.{' '}
+          <button type="button" onClick={() => setOpenOnly(false)} className="inline-flex min-h-11 items-center underline underline-offset-4">
+            Show them all
+          </button>
+        </p>
+      )}
+
       {top.length > 0 && (
         <>
           <SectionLabel>Most followed · {formatFollowers(FOLLOWER_CUTOFF)}+</SectionLabel>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
-            {top.map(p => <PlaceCard key={p.shop.id} place={p} active={active} />)}
+            {top.map(p => <PlaceCard key={p.shop.id} place={p} active={active} status={status.get(p.shop.id) ?? null} />)}
           </div>
         </>
       )}
@@ -118,7 +175,7 @@ export default function RoadGuide() {
         <>
           {top.length > 0 && <SectionLabel>Also on Haywood</SectionLabel>}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {rest.map(p => <PlaceCard key={p.shop.id} place={p} active={active} />)}
+            {rest.map(p => <PlaceCard key={p.shop.id} place={p} active={active} status={status.get(p.shop.id) ?? null} />)}
           </div>
         </>
       )}
@@ -135,7 +192,7 @@ function SectionLabel({ children }: { children: ReactNode }) {
   )
 }
 
-function PlaceCard({ place, active }: { place: RankedPlace; active: string }) {
+function PlaceCard({ place, active, status }: { place: RankedPlace; active: string; status: OpenStatus | null }) {
   const { shop, followers, rank } = place
   // Show the layer the visitor filtered by, else the place's main one.
   const layer = layerById[active] ?? layerById[shop.layers?.[0]]
@@ -166,7 +223,8 @@ function PlaceCard({ place, active }: { place: RankedPlace; active: string }) {
             {shop.story.headline}
           </p>
         )}
-        <div className="flex flex-wrap gap-2 mt-2 empty:hidden">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 empty:hidden">
+          <OpenBadge status={status} />
           {followers !== null && (
             <span className="font-mono text-[10px] tracking-wider uppercase text-[#7d5f24]">
               {formatFollowers(followers)} followers
