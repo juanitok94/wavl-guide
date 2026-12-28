@@ -12,6 +12,9 @@ import { usePhone } from '@/lib/usePhone'
 import { getProgress } from '@/lib/passportApi'
 import PhoneModal from '@/components/PhoneModal'
 import Stamp from '@/components/Stamp'
+import OpenBadge from '@/components/OpenBadge'
+import { openStatus } from '@/lib/hours'
+import { useNow } from '@/lib/useNow'
 
 const shops = shopsData as any[]
 const trivia = triviaData as any[]
@@ -38,6 +41,7 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
   const [stamps, setStamps] = useState<StampRecord>({})
   const [stamped, setStamped] = useState(false)
   const [justStamped, setJustStamped] = useState(false)
+  const now = useNow()
   const [showTrivia, setShowTrivia] = useState(false)
   const [showAnswer, setShowAnswer] = useState(false)
   const [mounted, setMounted] = useState(false)
@@ -274,6 +278,7 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
               Hours
             </p>
             <div className="flex-1 border-t border-dashed border-[#1a3560] opacity-20" />
+            <OpenBadge status={now ? openStatus(shop.hours, now) : null} />
           </div>
 
           <div className="flex flex-col gap-1">
@@ -307,6 +312,11 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
           {shop.hours.note && (
             <p className="font-serif italic text-xs text-[#1a3560] opacity-60 mt-2">
               {shop.hours.note}
+            </p>
+          )}
+          {shop.hoursUnconfirmed && (
+            <p className="font-mono text-[10px] tracking-wider text-[#7d5f24] mt-2">
+              We haven&rsquo;t rechecked these hours lately. Worth a quick call before you go.
             </p>
           )}
         </div>
@@ -403,8 +413,8 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
               navigator.share({
                 title: shop.name,
                 text: canStamp && stamped
-                  ? `I just stamped ${shop.name} on the Haywood Road Ledger.`
-                  : `${shop.name} on Haywood Road, from the Haywood Road Ledger.`,
+                  ? `I just stamped ${shop.name} on the Haywood Hopper.`
+                  : `${shop.name} on Haywood Road, from the Haywood Hopper.`,
                 url: window.location.href,
               })
             } else {

@@ -2,8 +2,8 @@
 // properties on .hh-hero, and HeroScroll.tsx (the fallback for browsers without scroll-driven animations) reads
 // the same numbers. Progress runs 0 to 1 over the runway.
 
-/** Scroll distance the hero stays pinned for, in svh. */
-export const HERO_RUNWAY_SVH = 110
+/** Scroll distance the hero stays pinned for, in svh. Was 110; 60 gets a visitor to the places in about half a swipe. */
+export const HERO_RUNWAY_SVH = 60
 /** The headline holds still until here. */
 export const HERO_HOLD_END = 0.2
 /** The headline halves finish easing apart here. */

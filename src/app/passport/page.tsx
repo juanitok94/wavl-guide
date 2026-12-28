@@ -174,7 +174,7 @@ export default function PassportPage() {
               This road is yours now.
             </p>
             <p className="font-mono text-[10px] text-[#c9a060] opacity-50 mt-4 tracking-widest">
-              #HaywoodHoppers · #TrueLocal
+              #HaywoodHopper · #TrueLocal
             </p>
           </div>
         </div>

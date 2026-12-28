@@ -1,4 +1,4 @@
-# Haywood Hoppers
+# Haywood Hopper
 
 A digital coffee passport for Haywood Road — West Asheville's main street.
 
@@ -47,4 +47,4 @@ Community corrections welcome via PR to the JSON files.
 
 ## Hashtags
 
-#HaywoodHoppers #WestAVLCoffee #AVLLocal
+#HaywoodHopper #WestAVLCoffee #AVLLocal

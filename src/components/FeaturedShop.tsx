@@ -3,9 +3,13 @@
 // Today on Haywood: one place from the guide gets the spotlight.
 // Each day starts on a new pick, and every refresh (or tap of "Next") moves to the next place,
 // so every place on the road gets its turn. Starts with Neng Jr's on Dec 24, 2026.
+// When the pick is closed right now, it moves on to the next place that's open, so the spotlight
+// is always somewhere a visitor can walk into. If nothing is open, the day's pick stands.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import shopsData from '@/data/shops.json'
+import { isOpen, openStatus } from '@/lib/hours'
+import OpenBadge from '@/components/OpenBadge'
 
 const shops = shopsData as any[]
 
@@ -28,6 +32,15 @@ function dayNumber(): number {
 const startIndex = Math.max(0, pool.findIndex(s => s.id === START_ID))
 const wrap = (i: number) => ((i % pool.length) + pool.length) % pool.length
 
+// From place i, the first one open at this moment (i itself if open), else i.
+function firstOpenFrom(i: number, now: Date): number {
+  for (let step = 0; step < pool.length; step++) {
+    const j = wrap(i + step)
+    if (isOpen(openStatus(pool[j].hours, now))) return j
+  }
+  return wrap(i)
+}
+
 // Visits so far today on this phone. Resets each day, so the first visit shows the day's pick.
 function nextVisit(day: number): number {
   try {
@@ -45,11 +58,11 @@ export default function FeaturedShop() {
 
   useEffect(() => {
     const day = dayNumber()
-    setIndex(wrap(startIndex + day + nextVisit(day)))
+    setIndex(firstOpenFrom(startIndex + day + nextVisit(day), new Date()))
   }, [])
 
   const showNext = () => {
-    setIndex(i => (i === null ? i : wrap(i + 1)))
+    setIndex(i => (i === null ? i : firstOpenFrom(i + 1, new Date())))
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')
       if (saved) localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...saved, visit: saved.visit + 1 }))
@@ -76,6 +89,7 @@ export default function FeaturedShop() {
             </p>
             <h2 className="font-serif text-3xl font-black text-[#0d1f3c] leading-tight">{shop.name}</h2>
             <p className="font-mono text-[11px] text-[#1a3560] opacity-80 mt-1">{shop.address}</p>
+            <OpenBadge status={openStatus(shop.hours, new Date())} className="mt-2" />
             {shop.story?.headline && (
               <p className="font-serif italic text-base text-[#1a3560] mt-3">{shop.story.headline}</p>
             )}

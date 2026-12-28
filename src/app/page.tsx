@@ -4,6 +4,7 @@ import shopsData from '@/data/shops.json'
 import Image from 'next/image'
 import HeroScroll from '@/components/HeroScroll'
 import FeaturedShop from '@/components/FeaturedShop'
+import OpenNowLine from '@/components/OpenNowLine'
 import { heroCssVars } from '@/components/heroConfig'
 
 const shops = shopsData as any[]
@@ -37,6 +38,8 @@ export default function Home() {
               <div className="flex items-center justify-center gap-3 mt-3 text-[#c9a060] opacity-50 text-sm" aria-hidden="true">
                 <span>✦</span><span>✦</span><span>✦</span>
               </div>
+              {/* The first useful thing a visitor sees: what's open right now */}
+              <OpenNowLine />
             </div>
           </div>
           {/* The link-preview photo of Haywood Road, set under the title like the Naples hero */}
@@ -192,7 +195,7 @@ export default function Home() {
           These aren't just shops. They're the living room of the neighborhood.
         </p>
         <p className="font-mono text-[10px] text-[#c9a060] opacity-50 tracking-widest mt-4">
-          #HaywoodHoppers · #WestAVL · #AVLLocal
+          #HaywoodHopper · #WestAVL · #AVLLocal
         </p>
       </div>
 
