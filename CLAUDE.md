@@ -2,12 +2,12 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-# Haywood Hoppers — Claude Code Project Brief
+# Haywood Hopper — Claude Code Project Brief
 > John Kean · Peachy Kean DevOps LLC · Asheville, NC
 > Last updated: March 27, 2026
 
 ## What This Is
-Haywood Hoppers is a mobile-first digital coffee passport
+Haywood Hopper is a mobile-first digital coffee passport
 for Haywood Road, West Asheville, NC. 10 core stops,
 east to west. Users walk the road, stamp each stop,
 discover hidden collections. No auth, no login,
@@ -71,18 +71,19 @@ Per-shop selloColor, layer and badge colors in src/data stay as they are.
    featured, not marketed at.
 
 ## The 10 Core Stops (east to west)
+Renumbered Dec 28, 2026 per John so stop numbers follow the walk, east to west by coordinates. One name everywhere: Haywood Hopper (John, Dec 28, 2026).
 | # | Shop | Street Side |
 |---|------|-------------|
 | 1 | Cooperative Coffee Roasters | North |
 | 2 | BattleCat Coffee Bar | South |
 | 3 | Flora & Forage | North |
-| 4 | Dobra Tea | South |
-| 5 | Bad Manners Coffee | South |
-| 6 | Rowan Coffee | South |
-| 7 | Odd's Cafe | North |
-| 8 | Plant Bar | South |
-| 9 | Izzy's Coffee House | North |
-| 10 | West End Bakery | South |
+| 4 | Bad Manners Coffee | South |
+| 5 | Dobra Tea | South |
+| 6 | West End Bakery | South |
+| 7 | Rowan Coffee | South |
+| 8 | Odd's Cafe | North |
+| 9 | Plant Bar | South |
+| 10 | Izzy's Coffee House | North |
 
 ## Bonus/Directory Stops
 - Firestorm Books & Coffee (Hygge Five anchor, Prague 1993)

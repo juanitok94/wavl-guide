@@ -57,7 +57,7 @@ export default function SiteNav() {
       <nav aria-label="Main" className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-3 py-1.5">
         {isHome ? (
           <Link href="/" className="flex min-h-12 items-center font-serif text-lg font-black text-[#f5f0e8]">
-            Haywood Road <span className="ml-1.5 italic font-normal text-[#c9a060]">Ledger</span>
+            Haywood <span className="ml-1.5 italic font-normal text-[#c9a060]">Hopper</span>
           </Link>
         ) : (
           <div className="flex items-center gap-2">

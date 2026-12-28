@@ -413,8 +413,8 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
               navigator.share({
                 title: shop.name,
                 text: canStamp && stamped
-                  ? `I just stamped ${shop.name} on the Haywood Road Ledger.`
-                  : `${shop.name} on Haywood Road, from the Haywood Road Ledger.`,
+                  ? `I just stamped ${shop.name} on the Haywood Hopper.`
+                  : `${shop.name} on Haywood Road, from the Haywood Hopper.`,
                 url: window.location.href,
               })
             } else {

@@ -2033,7 +2033,7 @@
       "sun": "9AM\u20133PM",
       "note": "Weekend hours slightly later \u2014 plan accordingly"
     },
-    "passportStop": 5,
+    "passportStop": 4,
     "passportType": "core",
     "streetSide": "south",
     "selloColor": "#1a5c5c",
@@ -2271,7 +2271,7 @@
       "sun": "10AM\u20137PM",
       "note": "Savory food until 3PM. Tea service all day. Floor cushion seating."
     },
-    "passportStop": 4,
+    "passportStop": 5,
     "passportType": "core",
     "selloColor": "#5c3a6b",
     "selloPersonality": "delicate tea leaf pressed in ink, Czech bohemian elegance",
@@ -2590,7 +2590,7 @@
       "sun": "8:30AM\u20134PM",
       "note": "Wed\u2013Sun only. TooGoodToGo app for end-of-day deals."
     },
-    "passportStop": 10,
+    "passportStop": 6,
     "passportType": "core",
     "streetSide": "south",
     "selloColor": "#c8973a",
@@ -2822,7 +2822,7 @@
       "sun": "7:30AM\u20138PM",
       "note": "Late nights Thu\u2013Sun. Oysters on Fridays."
     },
-    "passportStop": 6,
+    "passportStop": 7,
     "passportType": "core",
     "streetSide": "south",
     "selloColor": "#4a5c1a",
@@ -2952,7 +2952,7 @@
       "sun": "7AM\u20137PM",
       "note": "Most reliable hours on the strip \u2014 daily 7 to 7"
     },
-    "passportStop": 7,
+    "passportStop": 8,
     "passportType": "core",
     "streetSide": "north",
     "selloColor": "#2a3a4a",
@@ -3084,7 +3084,7 @@
       "sun": "8AM\u201310PM",
       "note": "Latest hours of any coffee stop on the strip. Inside Asheville Dispensary."
     },
-    "passportStop": 8,
+    "passportStop": 9,
     "passportType": "core",
     "streetSide": "south",
     "selloColor": "#5c1a2a",
@@ -3205,7 +3205,7 @@
       "sun": "7:30AM\u20136PM",
       "note": "The westernmost stop. End of the road."
     },
-    "passportStop": 9,
+    "passportStop": 10,
     "passportType": "core",
     "streetSide": "north",
     "selloColor": "#3b1f0a",

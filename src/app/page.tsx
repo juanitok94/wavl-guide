@@ -195,7 +195,7 @@ export default function Home() {
           These aren't just shops. They're the living room of the neighborhood.
         </p>
         <p className="font-mono text-[10px] text-[#c9a060] opacity-50 tracking-widest mt-4">
-          #HaywoodHoppers · #WestAVL · #AVLLocal
+          #HaywoodHopper · #WestAVL · #AVLLocal
         </p>
       </div>
 
