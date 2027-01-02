@@ -34,6 +34,7 @@ Place content lives in data files, not in components:
 
 ## Working rules
 
+- This GitHub repo is the source of truth for code. ChatGPT/Codex and Claude both keep this file current; work that exists only in a chat or on one machine is not done.
 - Get John's yes before pushing a visible change to a live site.
 - Pull before you start and push small commits. Only one agent works in a repo at a time.
 - Never fill in a place fact (address, hours, coordinates) from memory. Use the business's own page and record source and date.
